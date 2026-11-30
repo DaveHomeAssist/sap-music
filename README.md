@@ -3,6 +3,7 @@
 Artist site for **Erosyn** (formerly **SAP, Standard Acid Procedure**), a South Florida bass music producer and DJ. Live at [erosynmusic.com](https://erosynmusic.com).
 
 - `/` — the Erosyn site (`index.html`; its assets live under `erosyn/`)
+- `/music/`, `/music/scorcher/` and `/press/` — standalone catalog, release and press pages
 - `/erosyn/brand.html` — Erosyn brand system and artist asset pack
 - `/sap.html` redirects to the current Erosyn homepage
 - `/erosyn/` redirects to `/`
@@ -26,7 +27,7 @@ Then open http://localhost:8000.
 Any other static server works (`npx serve`, `caddy file-server`, etc.).
 
 ## Deploy
-Production is served by Vercel, the canonical host for the site and its `api/` functions: pushes to `main` deploy `erosynmusic.com`, and PR branches get preview URLs. `standardacidprocedure.com` serves the same site as a legacy alias. The repository no longer publishes to GitHub Pages.
+Production is served by Vercel, the canonical host for the site and its `api/` functions: pushes to `main` deploy `erosynmusic.com`, and PR branches get preview URLs. `standardacidprocedure.com` redirects public pages to the canonical site. Run `python3 tools/build-search-pages.py` after editing the homepage catalog or press copy. The repository no longer publishes to GitHub Pages.
 
 ## Press materials
 

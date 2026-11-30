@@ -1,6 +1,52 @@
 {
   "redirects": [
     {
+      "source": "/:path((?!api(?:/|$)).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www[.])?standardacidprocedure[.]com"
+        }
+      ],
+      "destination": "https://erosynmusic.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/music",
+      "destination": "/music/",
+      "permanent": true
+    },
+    {
+      "source": "/music/index.html",
+      "destination": "/music/",
+      "permanent": true
+    },
+    {
+      "source": "/music/scorcher",
+      "destination": "/music/scorcher/",
+      "permanent": true
+    },
+    {
+      "source": "/music/scorcher/index.html",
+      "destination": "/music/scorcher/",
+      "permanent": true
+    },
+    {
+      "source": "/press",
+      "destination": "/press/",
+      "permanent": true
+    },
+    {
+      "source": "/press/index.html",
+      "destination": "/press/",
+      "permanent": true
+    },
+    {
       "source": "/sap.html",
       "destination": "/",
       "permanent": true
@@ -40,6 +86,20 @@
           "value": "same-origin"
         }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/music/",
+      "destination": "/music/index.html"
+    },
+    {
+      "source": "/music/scorcher/",
+      "destination": "/music/scorcher/index.html"
+    },
+    {
+      "source": "/press/",
+      "destination": "/press/index.html"
     }
   ]
 }
