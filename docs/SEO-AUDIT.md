@@ -40,3 +40,9 @@ Three cold Chromium runs per version at 390×844, with 150 ms simulated network 
 - Added a 1200×630 Scorcher share card to the homepage and release page. The original artwork remains square on the page.
 - Configured permanent redirects for duplicate HTML paths and public pages on the old SAP host. Its API path remains available for existing clients.
 - Added Google's ownership tag for the canonical HTTPS URL-prefix property. Search Console submission and Google-selected canonicals are tracked separately from deployment and crawl checks.
+
+## Production verification | November 30, 2026
+
+- The homepage, catalog, Scorcher and Press URLs returned 200 at their declared canonical URL. The new pages also passed the no-JavaScript browser test. All seven test suites passed in CI.
+- The legacy SAP host and duplicate index paths redirect to the canonical site. The old Music and Press bookmarks still open their corresponding DAW views, and the legacy API still responds on its original host.
+- Search Console verified the canonical HTTPS URL-prefix property by HTML tag. The sitemap submission reported **Success** and **6 discovered pages**. Homepage URL Inspection reported **URL is on Google**, with the inspected homepage as Google's selected canonical. The indexed snapshot showed a November 25 crawl, and indexing of the new pages has not yet been verified.
