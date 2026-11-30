@@ -1529,13 +1529,19 @@
 
     @media (min-width: 1024px) {
       .home__grid {
-        grid-template-columns: minmax(340px, 1fr) minmax(0, 1.2fr);
+        grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
       }
 
       .app .home__grid {
         flex: 1;
         min-height: 0;
         grid-template-rows: minmax(0, 1fr);
+      }
+    }
+
+    @media (min-width: 1440px) {
+      .home__grid {
+        grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
       }
     }
 
@@ -1550,9 +1556,15 @@
     .hero__cover {
       display: block;
       width: 100%;
-      height: clamp(140px, 22vh, 260px);
+      height: clamp(164px, 48vw, 280px);
       margin-bottom: .75rem;
       object-fit: contain;
+    }
+
+    @media (max-width: 1023.98px) and (max-height: 500px) {
+      .hero__cover {
+        height: clamp(100px, 29vh, 140px);
+      }
     }
 
     @media (min-width: 1024px) {
@@ -1743,12 +1755,19 @@
       display: grid;
       flex: 1;
       grid-template-rows: 24px minmax(0, 1fr);
-      min-height: 240px;
+      min-height: 200px;
     }
 
     @media (min-width: 1024px) {
-      .app .arrange__body {
-        min-height: 0;
+      .arrange {
+        align-self: center;
+        height: clamp(236px, 37vh, 360px);
+      }
+
+      .arrange .panel__bar {
+        gap: .2rem .45rem;
+        padding-inline: .55rem;
+        letter-spacing: .08em;
       }
     }
 
@@ -1952,9 +1971,13 @@
       border-left: 5px solid transparent;
     }
 
-    @media (max-width: 767.98px) {
+    @media (max-width: 1599.98px) {
       .arrange {
-        --lane-head: 88px;
+        --lane-head: 114px;
+      }
+
+      .lane__name {
+        font-size: .6875rem;
       }
 
       .lane__ms {
@@ -1963,6 +1986,12 @@
 
       .ruler span:nth-child(even) {
         color: transparent;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .arrange {
+        --lane-head: 88px;
       }
     }
 
@@ -5739,11 +5768,12 @@
 
           <div class="home__grid">
             <div class="panel home__id">
-              <picture>
-                <source type="image/avif" srcset="erosyn/web/scorcher-96-v01.avif 96w, erosyn/web/scorcher-160-v01.avif 160w, erosyn/web/scorcher-240-v01.avif 240w, erosyn/web/scorcher-400-v01.avif 400w, erosyn/web/scorcher-500-v01.avif 500w" sizes="(min-width: 1024px) 420px, 200px">
-                <source type="image/webp" srcset="erosyn/web/scorcher-96-v01.webp 96w, erosyn/web/scorcher-160-v01.webp 160w, erosyn/web/scorcher-240-v01.webp 240w, erosyn/web/scorcher-400-v01.webp 400w, erosyn/web/scorcher-500-v01.webp 500w" sizes="(min-width: 1024px) 420px, 200px">
-                <img class="hero__cover" src="erosyn/web/releases/scorcher.jpg" alt="Scorcher single cover" width="500" height="500" fetchpriority="high" decoding="async">
-              </picture>
+              <img class="hero__cover"
+                src="erosyn/web/scorcher-promo-1440-v01.webp"
+                srcset="erosyn/web/scorcher-promo-480-v01.webp 480w, erosyn/web/scorcher-promo-1440-v01.webp 1440w"
+                sizes="(min-width: 1024px) 665px, (min-width: 600px) 373px, 90vw"
+                alt="Scorcher promotional artwork featuring the vinyl, cassette, and CD"
+                width="1440" height="1082" fetchpriority="high" decoding="async">
               <p class="hero__meta mono">
                 <span class="hero__dot" aria-hidden="true"></span>
                 <span>New single</span><span class="sep" aria-hidden="true">/</span><time datetime="2026-11-05">5 November 2026</time>
