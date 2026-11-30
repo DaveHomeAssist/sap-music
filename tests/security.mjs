@@ -33,6 +33,13 @@ for (const [name, expected] of Object.entries({
   assert.deepEqual(directives[name], expected, `CSP ${name} should be ${expected.join(' ')}`);
 }
 assert.ok(!/(^|\s)\*(\s|;|$)|https:(\s|;|$)|fonts\.googleapis|unsafe-eval/.test(csp), 'CSP must not allow wildcards, any https: source, Google Fonts or eval');
+assert.ok(!directives['script-src'].includes("'unsafe-inline'"), 'script-src drops unsafe-inline; inline scripts are hashed');
+assert.ok(directives['script-src'].some((value) => value.startsWith("'sha256-")), 'script-src allows the hashed inline scripts');
+for (const host of ['https://vitals.vercel-insights.com', 'https://vitals.vercel-analytics.com']) {
+  assert.ok(directives['connect-src'].includes(host), `connect-src allows ${host}`);
+}
+assert.match(policy['strict-transport-security'] || '', /^max-age=\d+; includeSubDomains$/);
+assert.doesNotMatch(policy['strict-transport-security'] || '', /preload/i);
 assert.equal(policy['x-content-type-options'], 'nosniff');
 assert.equal(policy['x-frame-options'], 'DENY');
 assert.equal(policy['referrer-policy'], 'strict-origin-when-cross-origin');
@@ -41,7 +48,7 @@ assert.match(policy['permissions-policy'] || '', /microphone=\(\)/);
 assert.match(policy['permissions-policy'] || '', /geolocation=\(\)/);
 
 const root = process.cwd();
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.txt': 'text/plain', '.xml': 'application/xml', '.md': 'text/markdown' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.txt': 'text/plain', '.xml': 'application/xml', '.md': 'text/markdown' };
 const server = createServer(async (req, res) => {
   for (const [key, value] of Object.entries(policy)) res.setHeader(key, value);
   try {

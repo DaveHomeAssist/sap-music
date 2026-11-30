@@ -9,7 +9,7 @@ const server = createServer(async (req, res) => {
   try {
     const path = resolve(root, '.' + new URL(req.url, 'http://localhost').pathname.replace(/\/$/, '/index.html'));
     if (!path.startsWith(root + '/')) { res.writeHead(403).end(); return; }
-    res.setHeader('Content-Type', ({ '.html': 'text/html', '.jpg': 'image/jpeg', '.png': 'image/png' })[extname(path)] || 'application/octet-stream');
+    res.setHeader('Content-Type', ({ '.html': 'text/html', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.js': 'text/javascript' })[extname(path)] || 'application/octet-stream');
     res.end(await readFile(path));
   } catch { res.writeHead(404).end(); }
 });
@@ -30,7 +30,8 @@ try {
       assert.equal(await page.locator('.hero__headline').innerText(), 'Scorcher is out.');
       const cover = page.getByRole('img', { name: 'Scorcher single cover', exact: true });
       assert.equal(await cover.getAttribute('src'), 'erosyn/web/releases/scorcher.jpg');
-      assert.ok(await cover.evaluate(img => img.complete && img.naturalWidth === 500));
+      const loaded = await cover.evaluate(img => ({ complete: img.complete, width: img.naturalWidth, current: img.currentSrc }));
+      assert.ok(loaded.complete && loaded.width > 0 && /scorcher/.test(loaded.current), `Scorcher cover did not load (${JSON.stringify(loaded)})`);
       const coverBox = await cover.boundingBox();
       const heroBox = await page.locator('.home__id').boundingBox();
       const arrangementBox = await page.locator('.arrange').boundingBox();

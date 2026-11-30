@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "sap-music.vercel.app"
+        }
+      ],
+      "destination": "https://erosynmusic.com/:path",
+      "permanent": true
+    },
+    {
       "source": "/:path((?!api(?:/|$)).*)",
       "has": [
         {
@@ -63,7 +74,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' https://w.soundcloud.com; frame-src https://w.soundcloud.com; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-qL4HeiYwinLoMEYlx++7Y/6vdqCcP1wBYJ8ACfrGWqQ=' 'sha256-DQ0g6AlFccPVrBA+TXATtP23C+P0uIOAlWywvtot0Oo=' 'sha256-q2/e6+Y7XFNEfwstCcc5FR9LDHAG6rL3/6T0EFZzchE=' 'sha256-/OTnMA07lJ+d9Nw98DrJxTfSM/o25p81E2R5ZcdmeKU=' 'sha256-njRulUdFw8LuE5JR9pvtbmNNq9NUmKNkryiAaTiggfA=' 'sha256-so6eKKkluTC36RxpDb+n0S6HSpMuer2lFDyu5OdcYlA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' https://w.soundcloud.com; frame-src https://w.soundcloud.com; connect-src 'self' https://vitals.vercel-insights.com https://vitals.vercel-analytics.com; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "X-Content-Type-Options",
@@ -84,6 +95,19 @@
         {
           "key": "Cross-Origin-Opener-Policy",
           "value": "same-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        }
+      ]
+    },
+    {
+      "source": "/:asset((?:erosyn/.+-v\\d+|fonts/.+)\\.(?:png|jpe?g|webp|avif|svg|pdf|woff2))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     }
