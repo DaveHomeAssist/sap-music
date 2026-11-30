@@ -34,15 +34,19 @@ try {
       assert.ok(loaded.complete && loaded.width > 0 && /scorcher-promo-/.test(loaded.current), `Scorcher cover did not load (${JSON.stringify(loaded)})`);
       const coverBox = await cover.boundingBox();
       const heroBox = await page.locator('.home__id').boundingBox();
-      const arrangementBox = await page.locator('.arrange').boundingBox();
-      assert.ok(coverBox && coverBox.height > 0 && heroBox && arrangementBox);
-      if (width >= 1024) {
-        assert.ok(arrangementBox.x >= heroBox.x + heroBox.width, 'Arrangement remains beside the hero');
-        const arrangementShare = arrangementBox.width / (arrangementBox.width + heroBox.width);
-        assert.ok(arrangementShare >= .24 && arrangementShare <= .35, 'Arrangement uses about one quarter to one third of the desktop layout');
-      } else {
-        assert.ok(arrangementBox.y >= heroBox.y + heroBox.height, 'Arrangement remains below the hero');
-      }
+      assert.ok(coverBox && coverBox.height > 0 && heroBox);
+      assert.equal(await page.locator('.topbar .transport').count(), 1);
+      assert.equal(await page.locator('.statusbar .lcd').isVisible(), true);
+      assert.equal(await page.getByRole('region', { name: 'Arrangement' }).count(), 0);
+      const nextView = page.getByRole('button', { name: 'Next view', exact: true });
+      await nextView.click();
+      const arrangement = page.getByRole('region', { name: 'Arrangement' });
+      await arrangement.waitFor();
+      assert.equal(await arrangement.locator('[data-track]').count(), 11);
+      assert.equal(await arrangement.locator('.track__title').first().innerText(), 'Scorcher');
+      assert.equal(await page.locator('.statusbar #lcd-view').textContent(), 'Music');
+      await page.getByRole('button', { name: 'Previous view', exact: true }).click();
+      await cover.waitFor();
       const links = page.getByRole('navigation', { name: 'Listen to Scorcher' }).getByRole('link');
       assert.equal(await links.count(), 3);
       for (const link of await links.all()) {

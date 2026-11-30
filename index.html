@@ -783,18 +783,26 @@
       box-shadow: 0 0 10px rgba(255, 27, 27, .9);
     }
 
-    @media (min-width: 768px) {
-      .app .lcd {
-        display: flex;
-        align-items: stretch;
-        height: 42px;
-        margin-left: .4rem;
-        overflow: hidden;
-        border: 1px solid rgba(244, 239, 231, .16);
-        border-radius: var(--radius-sm);
-        background: #070606;
-        font-family: var(--font-mono);
-        box-shadow: inset 0 8px 18px rgba(255, 27, 27, .05);
+    .app .lcd {
+      display: flex;
+      align-items: stretch;
+      height: 42px;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgba(244, 239, 231, .16);
+      border-radius: var(--radius-sm);
+      background: #070606;
+      font-family: var(--font-mono);
+      box-shadow: inset 0 8px 18px rgba(255, 27, 27, .05);
+    }
+
+    @media (max-width: 479.98px) {
+      .lcd__seg {
+        padding-inline: .55rem;
+      }
+
+      .lcd__mode {
+        display: none;
       }
     }
 
@@ -873,7 +881,26 @@
       }
     }
 
-    @media (max-width: 379.98px) {
+    @media (max-width: 767.98px) {
+      .transport .tbtn[href="#home"] {
+        display: none;
+      }
+    }
+
+    @media (max-width: 479.98px) {
+      .app .topbar {
+        gap: 4px;
+        padding-inline: 8px;
+      }
+
+      .topbar__actions {
+        gap: 4px;
+      }
+
+      .brand img {
+        height: 38px;
+      }
+
       .browser-toggle__label,
       .rec-btn__label {
         position: absolute;
@@ -1127,7 +1154,7 @@
     }
 
     /* =========================================================
-       9. STATUS BAR — transport, position, meters, follow, copyright
+       9. TRANSPORT CONTROLS AND STATUS BAR
        ========================================================= */
     .statusbar {
       display: flex;
@@ -1202,7 +1229,7 @@
       }
     }
 
-    html:not(.app) [data-step],
+    html:not(.app) .transport,
     html:not(.app) .status__pos {
       display: none;
     }
@@ -1211,7 +1238,17 @@
       display: flex;
       gap: .5rem;
       color: var(--text);
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
       white-space: nowrap;
+    }
+
+    @media (max-width: 1023.98px) {
+      .topbar .status__pos {
+        display: none;
+      }
     }
 
     .status__pos b {
@@ -1472,7 +1509,7 @@
     }
 
     /* =========================================================
-       11. HOME — arrangement view
+       11. HOME — featured release
        ========================================================= */
     .view--home {
       background: var(--void-black);
@@ -1520,34 +1557,10 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    .home__grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      gap: var(--gap);
-    }
-
-    @media (min-width: 1024px) {
-      .home__grid {
-        grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
-      }
-
-      .app .home__grid {
-        flex: 1;
-        min-height: 0;
-        grid-template-rows: minmax(0, 1fr);
-      }
-    }
-
-    @media (min-width: 1440px) {
-      .home__grid {
-        grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
-      }
-    }
-
     .home__id {
-      justify-content: flex-end;
-      gap: 0;
+      z-index: 1;
+      flex: 1 0 auto;
+      justify-content: center;
       padding: clamp(1.1rem, 2.4vw, 2.25rem);
       border-color: rgba(244, 239, 231, .14);
       background: linear-gradient(180deg, rgba(5, 5, 5, .5), rgba(5, 5, 5, .86));
@@ -1568,11 +1581,16 @@
     }
 
     @media (min-width: 1024px) {
-      .app .hero__cover {
-        flex: 1 1 auto;
-        height: 0;
-        min-height: 0;
-        max-height: 500px;
+      .home__id {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(1rem, 3vw, 3rem);
+      }
+
+      .hero__cover {
+        height: min(58vh, 580px);
+        margin-bottom: 0;
       }
     }
 
@@ -1739,262 +1757,6 @@
       }
     }
 
-    /* Arrangement lanes */
-    .arrange {
-      --lane-head: 124px;
-      border-color: rgba(244, 239, 231, .14);
-      background: rgba(5, 5, 5, .5);
-    }
-
-    .arrange .panel__bar {
-      background: rgba(14, 12, 12, .9);
-    }
-
-    .arrange__body {
-      position: relative;
-      display: grid;
-      flex: 1;
-      grid-template-rows: 24px minmax(0, 1fr);
-      min-height: 200px;
-    }
-
-    @media (min-width: 1024px) {
-      .arrange {
-        align-self: center;
-        height: clamp(236px, 37vh, 360px);
-      }
-
-      .arrange .panel__bar {
-        gap: .2rem .45rem;
-        padding-inline: .55rem;
-        letter-spacing: .08em;
-      }
-    }
-
-    .arrange__ruler {
-      display: grid;
-      grid-template-columns: var(--lane-head) minmax(0, 1fr);
-      border-bottom: 1px solid rgba(244, 239, 231, .12);
-      background: rgba(14, 12, 12, .85);
-    }
-
-    .arrange__corner {
-      display: flex;
-      align-items: center;
-      padding-left: .6rem;
-      border-right: 1px solid rgba(244, 239, 231, .12);
-      color: #8f8780;
-      font-family: var(--font-mono);
-      font-size: .5625rem;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .ruler {
-      display: grid;
-      grid-template-columns: repeat(16, minmax(0, 1fr));
-    }
-
-    .ruler span {
-      padding: 5px 0 0 4px;
-      border-left: 1px solid rgba(244, 239, 231, .16);
-      color: #8f8780;
-      font-family: var(--font-mono);
-      font-size: .5625rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .arrange__lanes {
-      display: grid;
-      grid-auto-rows: minmax(22px, 1fr);
-      min-height: 0;
-    }
-
-    .lane {
-      display: grid;
-      grid-template-columns: var(--lane-head) minmax(0, 1fr);
-      border-bottom: 1px solid rgba(244, 239, 231, .07);
-    }
-
-    .lane__head {
-      display: flex;
-      align-items: center;
-      gap: .4rem;
-      min-width: 0;
-      padding: 0 .45rem 0 .6rem;
-      overflow: hidden;
-      border-right: 1px solid rgba(244, 239, 231, .12);
-      background: rgba(14, 12, 12, .8);
-      color: #d9d1c8;
-      font-family: var(--font-mono);
-      font-size: .75rem;
-      white-space: nowrap;
-    }
-
-    .lane__head b {
-      color: var(--signal-red);
-    }
-
-    .lane__name {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .lane__ms {
-      display: flex;
-      gap: 2px;
-    }
-
-    .lane__ms i {
-      display: grid;
-      place-items: center;
-      width: 14px;
-      height: 14px;
-      border: 1px solid rgba(244, 239, 231, .2);
-      border-radius: 2px;
-      color: #a49d95;
-      font-size: .5rem;
-      font-style: normal;
-    }
-
-    .lane__ms i.on {
-      border-color: var(--warning-amber);
-      background: var(--warning-amber);
-      color: var(--void-black);
-    }
-
-    .lane__track {
-      position: relative;
-      background-image: linear-gradient(90deg, rgba(244, 239, 231, .07) 1px, transparent 1px);
-      background-size: calc(100% / 16) 100%;
-    }
-
-    .clip {
-      --c: var(--signal-red);
-      position: absolute;
-      top: 3px;
-      bottom: 3px;
-      left: calc(var(--x) * 100% / 16);
-      width: calc(var(--w) * 100% / 16 - 2px);
-      overflow: hidden;
-      padding: 1px 4px;
-      border: 1px solid rgba(5, 5, 5, .45);
-      border-radius: 3px;
-      background-color: var(--c);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24'%3E%3Cpath d='M2 10v4M5 6v12M8 9v6M11 3v18M14 8v8M17 5v14M20 10v4M23 7v10M26 2v20M29 9v6M32 6v12M35 10v4M38 8v8' stroke='%23050505' stroke-opacity='.45' stroke-width='1.5'/%3E%3C/svg%3E");
-      background-repeat: repeat-x;
-      background-position: 0 70%;
-      background-size: auto 62%;
-      color: rgba(5, 5, 5, .85);
-      font-family: var(--font-mono);
-      font-size: .5625rem;
-      font-weight: 700;
-      line-height: 1.3;
-      white-space: nowrap;
-    }
-
-    .clip--blood {
-      /* Bloodline is the fill. The label stays bone so the red is never the text. */
-      --c: var(--bloodline-red);
-      color: rgba(244, 239, 231, .85);
-    }
-
-    .clip--bone {
-      --c: #d9d1c8;
-    }
-
-    .clip--mute {
-      --c: #34302e;
-      color: #a49d95;
-    }
-
-    .clip--sel {
-      box-shadow: 0 0 0 1px var(--bone-white);
-    }
-
-    .arrange__overlay {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: var(--lane-head);
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .loop {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: calc(4 * 100% / 16);
-      width: calc(8 * 100% / 16);
-      border-right: 1px solid rgba(255, 27, 27, .35);
-      border-left: 1px solid rgba(255, 27, 27, .35);
-      background: rgba(255, 27, 27, .05);
-    }
-
-    .loop::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      height: 5px;
-      background: rgba(255, 27, 27, .8);
-    }
-
-    .playhead-run {
-      position: absolute;
-      inset: 0;
-      animation: playhead 16s linear infinite;
-    }
-
-    .playhead {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 1px;
-      background: var(--bone-white);
-      box-shadow: 0 0 10px 1px rgba(255, 27, 27, .7);
-    }
-
-    .playhead::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -5px;
-      border-top: 7px solid var(--bone-white);
-      border-right: 5px solid transparent;
-      border-left: 5px solid transparent;
-    }
-
-    @media (max-width: 1599.98px) {
-      .arrange {
-        --lane-head: 114px;
-      }
-
-      .lane__name {
-        font-size: .6875rem;
-      }
-
-      .lane__ms {
-        display: none;
-      }
-
-      .ruler span:nth-child(even) {
-        color: transparent;
-      }
-    }
-
-    @media (max-width: 767.98px) {
-      .arrange {
-        --lane-head: 88px;
-      }
-    }
-
     /* =========================================================
        12. MUSIC — clips + inspector deck
        ========================================================= */
@@ -2147,11 +1909,12 @@
     .track__len {
       position: relative;
       display: block;
-      height: 3px;
+      height: 8px;
       margin-top: .3rem;
       overflow: hidden;
+      border: 1px solid var(--border);
       border-radius: 2px;
-      background: var(--border);
+      background: repeating-linear-gradient(90deg, var(--border) 0 1px, transparent 1px 12.5%);
     }
 
     .track__len::after {
@@ -2159,7 +1922,13 @@
       position: absolute;
       inset: 0 auto 0 0;
       width: max(6%, calc(var(--len) * 100%));
+      border-radius: 1px;
       background: var(--accent);
+      opacity: .65;
+    }
+
+    .track__select[aria-pressed="true"] .track__len::after {
+      opacity: 1;
     }
 
     .track .ext-link {
@@ -3835,11 +3604,6 @@
       to { transform: translateX(12%); }
     }
 
-    @keyframes playhead {
-      from { transform: translateX(0); }
-      to { transform: translateX(100%); }
-    }
-
     @keyframes meter {
       from { transform: scaleY(.2); }
       to { transform: scaleY(1); }
@@ -4107,6 +3871,10 @@
       border: 1px solid var(--border);
       border-radius: 5px;
       color: var(--text);
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
       text-decoration: none;
       white-space: nowrap;
     }
@@ -4118,7 +3886,7 @@
       overflow: hidden;
     }
 
-    /* In a crowded status bar the hint text truncates; the social icons never wrap below the bar. */
+    /* Truncate the hint before it crowds the other header controls. */
     .status__next span {
       min-width: 0;
       overflow: hidden;
@@ -4234,7 +4002,7 @@
       }
     }
 
-    /* Phones: no room beside transport and position, so the next-step link shows from 768px up. */
+    /* The next-step link fits alongside transport from 768px up. */
     @media (max-width: 767.98px) {
       .app .status__next {
         display: none;
@@ -4277,14 +4045,9 @@
 
       .home__wash,
       .hero__dot,
-      .playhead-run,
       .app .meters i,
       .app .view {
         animation: none !important;
-      }
-
-      .playhead-run {
-        transform: translateX(38%);
       }
 
       .btn:hover,
@@ -4337,9 +4100,11 @@
 
       .browser,
       .topbar__actions,
+      .transport,
+      .status__pos,
+      .status__next,
       .statusbar,
       .home__wash,
-      .playhead-run,
       .modal,
       .form {
         display: none !important;
@@ -5678,28 +5443,16 @@
         <span class="brand__fallback" aria-hidden="true"><span>E</span>rosyn</span>
       </a>
 
-      <div class="lcd" aria-hidden="true">
-        <div class="lcd__seg">
-          <span class="lcd__label">Pos</span>
-          <span class="lcd__value lcd__value--red" id="lcd-pos">01.1.1</span>
-        </div>
-        <div class="lcd__seg">
-          <span class="lcd__label">View</span>
-          <span class="lcd__value"><span id="lcd-view">Home</span> <span class="lcd__mode" id="lcd-mode">Arrangement</span></span>
-        </div>
-        <div class="lcd__seg lcd__seg--tempo">
-          <span class="lcd__label">Tempo</span>
-          <span class="lcd__value">140 ⇄ 174</span>
-        </div>
-        <div class="lcd__seg lcd__seg--sig">
-          <span class="lcd__label">Sig</span>
-          <span class="lcd__value">4/4</span>
-        </div>
-        <div class="lcd__seg">
-          <span class="lcd__label">Rec</span>
-          <span class="rec-lamp"></span>
-        </div>
+      <div class="transport" role="group" aria-label="Transport">
+        <a class="tbtn" href="#home" aria-label="Return to start — Home"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-start"/></svg></a>
+        <button class="tbtn" type="button" data-step="-1" aria-label="Previous view"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-prev"/></svg></button>
+        <button class="tbtn" type="button" data-step="1" aria-label="Next view"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button>
       </div>
+
+      <p class="status__pos" aria-hidden="true"><b id="status-pos">01 / 07</b><span id="status-view">Home</span></p>
+      <p class="visually-hidden" id="view-status" role="status"></p>
+
+      <a class="status__next" id="status-next" href="#music" hidden><b>Next</b><span id="status-next-text">Pick a track</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></a>
 
       <div class="topbar__actions">
         <a class="btn btn--sm btn--ghost topbar-sc" href="https://soundcloud.com/erosynmusic" target="_blank" rel="noopener">
@@ -5757,7 +5510,7 @@
       <main class="editor" id="main" tabindex="-1">
 
         <!-- ======================================================
-             C. HOME — arrangement view (hero)
+             C. HOME — featured release
              ====================================================== -->
         <section class="view view--home scheme-dark" id="home" aria-labelledby="home-title">
           <div class="home__backdrop" aria-hidden="true"></div>
@@ -5766,14 +5519,14 @@
             <div class="home__noise"></div>
           </div>
 
-          <div class="home__grid">
-            <div class="panel home__id">
-              <img class="hero__cover"
-                src="erosyn/web/scorcher-promo-1440-v01.webp"
-                srcset="erosyn/web/scorcher-promo-480-v01.webp 480w, erosyn/web/scorcher-promo-1440-v01.webp 1440w"
-                sizes="(min-width: 1024px) 665px, (min-width: 600px) 373px, 90vw"
-                alt="Scorcher promotional artwork featuring the vinyl, cassette, and CD"
-                width="1440" height="1082" fetchpriority="high" decoding="async">
+          <div class="panel home__id">
+            <img class="hero__cover"
+              src="erosyn/web/scorcher-promo-1440-v01.webp"
+              srcset="erosyn/web/scorcher-promo-480-v01.webp 480w, erosyn/web/scorcher-promo-1440-v01.webp 1440w"
+              sizes="(min-width: 1024px) 38vw, (min-width: 600px) 373px, 90vw"
+              alt="Scorcher promotional artwork featuring the vinyl, cassette, and CD"
+              width="1440" height="1082" fetchpriority="high" decoding="async">
+            <div class="hero__copy">
               <p class="hero__meta mono">
                 <span class="hero__dot" aria-hidden="true"></span>
                 <span>New single</span><span class="sep" aria-hidden="true">/</span><time datetime="2026-11-05">5 November 2026</time>
@@ -5819,30 +5572,6 @@
                 <div><dt>Previously</dt><dd>SAP</dd></div>
               </dl>
             </div>
-
-            <div class="panel arrange" aria-hidden="true">
-              <div class="panel__bar"><span><i class="led"></i><b>Arrangement</b></span><span>16 bars · Loop 05–12</span></div>
-              <div class="arrange__body">
-                <div class="arrange__ruler">
-                  <span class="arrange__corner">Track</span>
-                  <span class="ruler"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span></span>
-                </div>
-                <div class="arrange__lanes">
-                  <div class="lane"><span class="lane__head"><b>01</b><span class="lane__name">Dubstep</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip" style="--x:0;--w:4">bass_intro</span><span class="clip clip--blood" style="--x:6;--w:5">bass_tear</span><span class="clip" style="--x:13;--w:3">sub</span></span></div>
-                  <div class="lane"><span class="lane__head"><b>02</b><span class="lane__name">Grime</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip clip--bone" style="--x:2;--w:3">half_140</span><span class="clip" style="--x:8;--w:4">wobble_b</span><span class="clip clip--blood" style="--x:13;--w:2"></span></span></div>
-                  <div class="lane"><span class="lane__head"><b>03</b><span class="lane__name">DnB</span><span class="lane__ms"><i>M</i><i class="on">S</i></span></span><span class="lane__track"><span class="clip clip--blood" style="--x:0;--w:2"></span><span class="clip clip--sel" style="--x:3;--w:5">grime_prs</span><span class="clip" style="--x:10;--w:4">eski_stab</span></span></div>
-                  <div class="lane"><span class="lane__head"><b>04</b><span class="lane__name">Melodic bass</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip" style="--x:4;--w:4">roll_174</span><span class="clip clip--bone" style="--x:9;--w:6">amen_cut</span></span></div>
-                  <div class="lane"><span class="lane__head"><b>05</b><span class="lane__name">Psychedelic</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip clip--blood" style="--x:1;--w:6">psy_tension</span><span class="clip" style="--x:11;--w:3">acid_line</span></span></div>
-                  <div class="lane"><span class="lane__head"><b>06</b><span class="lane__name">Trap</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip clip--mute" style="--x:0;--w:3">muted</span><span class="clip" style="--x:5;--w:3">electro_stab</span><span class="clip clip--blood" style="--x:12;--w:4">808_rev</span></span></div>
-                  <div class="lane"><span class="lane__head"><b>07</b><span class="lane__name">Flips</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip clip--bone" style="--x:7;--w:2">kick_hs</span><span class="clip" style="--x:10;--w:5">reverse_bass</span></span></div>
-                  <div class="lane"><span class="lane__head"><b>08</b><span class="lane__name">Rave</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip" style="--x:0;--w:3">hoover</span><span class="clip clip--blood" style="--x:8;--w:2"></span><span class="clip clip--bone" style="--x:12;--w:4">piano_stab</span></span></div>
-                </div>
-                <div class="arrange__overlay">
-                  <span class="loop"></span>
-                  <span class="playhead-run"><span class="playhead"></span></span>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -5860,9 +5589,9 @@
 
           <!-- Scorcher verified against SoundCloud on 2026-11-05; existing catalog retained. Scorcher is also verified on Spotify and Apple Music; see docs/LAUNCH.md. -->
           <div class="music view__body">
-            <div class="panel clips">
-              <div class="panel__bar"><span><b>Tracks, flips &amp; sets</b></span><span>11 releases</span></div>
-              <h2 class="visually-hidden">Releases</h2>
+            <section class="panel clips" aria-labelledby="arrangement-title">
+              <h2 class="visually-hidden" id="arrangement-title">Arrangement</h2>
+              <div class="panel__bar" aria-hidden="true"><span><i class="led"></i><b>Arrangement</b></span><span>11 releases</span></div>
               <ol class="tracks">
                 <li class="track">
                   <button class="track__select" type="button" aria-pressed="true" data-track
@@ -6136,7 +5865,7 @@
                   <span class="visually-hidden">(opens in a new tab)</span>
                 </a>
               </div>
-            </div>
+            </section>
 
             <article class="panel deck" id="deck" aria-labelledby="deck-title">
               <!-- Click-to-play: the SoundCloud player iframe loads only after a visitor presses Play. -->
@@ -6743,17 +6472,30 @@
         </picture>
       </span>
 
-      <div class="transport" role="group" aria-label="Transport">
-        <a class="tbtn" href="#home" aria-label="Return to start — Home"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-start"/></svg></a>
-        <button class="tbtn" type="button" data-step="-1" aria-label="Previous view"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-prev"/></svg></button>
-        <button class="tbtn" type="button" data-step="1" aria-label="Next view"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button>
+      <div class="lcd" aria-hidden="true">
+        <div class="lcd__seg">
+          <span class="lcd__label">Pos</span>
+          <span class="lcd__value lcd__value--red" id="lcd-pos">01.1.1</span>
+        </div>
+        <div class="lcd__seg">
+          <span class="lcd__label">View</span>
+          <span class="lcd__value"><span id="lcd-view">Home</span> <span class="lcd__mode" id="lcd-mode">Start here</span></span>
+        </div>
+        <div class="lcd__seg lcd__seg--tempo">
+          <span class="lcd__label">Tempo</span>
+          <span class="lcd__value">140 ⇄ 174</span>
+        </div>
+        <div class="lcd__seg lcd__seg--sig">
+          <span class="lcd__label">Sig</span>
+          <span class="lcd__value">4/4</span>
+        </div>
+        <div class="lcd__seg">
+          <span class="lcd__label">Rec</span>
+          <span class="rec-lamp"></span>
+        </div>
       </div>
 
-      <p class="status__pos" aria-hidden="true"><b id="status-pos">01 / 07</b><span id="status-view">Home</span></p>
-      <p class="visually-hidden" id="view-status" role="status"></p>
-
       <span class="meters" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      <a class="status__next" id="status-next" href="#music" hidden><b>Next</b><span id="status-next-text">Pick a track</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></a>
       <p class="status__desc">Miami bass music. Don't worry, you're early.</p>
 
       <nav class="status__nav" aria-label="Footer">
