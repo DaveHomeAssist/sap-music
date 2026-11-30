@@ -46,3 +46,7 @@ Three cold Chromium runs per version at 390×844, with 150 ms simulated network 
 - The homepage, catalog, Scorcher and Press URLs returned 200 at their declared canonical URL. The new pages also passed the no-JavaScript browser test. All seven test suites passed in CI.
 - The legacy SAP host and duplicate index paths redirect to the canonical site. The old Music and Press bookmarks still open their corresponding DAW views, and the legacy API still responds on its original host.
 - Search Console verified the canonical HTTPS URL-prefix property by HTML tag. The sitemap submission reported **Success** and **6 discovered pages**. Homepage URL Inspection reported **URL is on Google**, with the inspected homepage as Google's selected canonical. The indexed snapshot showed a November 25 crawl, and indexing of the new pages has not yet been verified.
+
+## Lighthouse follow-up | November 30, 2026
+
+A mobile lab run of the homepage (96 performance, 100 accessibility, 96 best practices, 100 SEO) led to the fixes in the same-day pull request. Scorcher's structured genre is Dubstep; the artist stays bass music. The AfterJinx and American Grime cards show the performance date. The homepage counts 11 releases. The page has one h1. Meta text that was 10–11px is 12px. Versioned assets are cached immutably, and the wordmark, icon, Scorcher cover, and press portrait have AVIF and WebP srcsets. `sap-music.vercel.app` redirects to the canonical host. Web Analytics and Speed Insights still need to be switched on in the Vercel project.

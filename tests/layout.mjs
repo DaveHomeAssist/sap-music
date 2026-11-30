@@ -1,7 +1,7 @@
 // Phone, landscape and desktop layout checks for the homepage and the rhythm machine.
 //
-// Homepage, every view at five sizes: no page scroll, exactly one visible h1 (the
-// view heading), every visible control at least 44x44 CSS px, and nothing
+// Homepage, every view at five sizes: no page scroll, one h1 for the page (the
+// home wordmark) and an h2 for every other view heading, every visible control at least 44x44 CSS px, and nothing
 // interactive inside the emulated iPhone safe-area insets. Back, Forward and a
 // typed #hash leave focus on the view heading. The phone drawer's last item
 // stays above the home indicator.
@@ -19,7 +19,7 @@ import { resolve, extname } from 'node:path';
 import { chromium } from 'playwright';
 
 const root = process.cwd();
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2' };
 const server = createServer(async (req, res) => {
   try {
     const path = resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname).replace(/\/$/, '/index.html'));
@@ -83,11 +83,15 @@ function audit(insets) {
   }
   const de = document.documentElement;
   const h1s = [...document.querySelectorAll('h1')].filter(shown);
+  const viewHeading = document.getElementById(`${location.hash.slice(1) || 'home'}-title`);
   const shell = document.querySelector('.shell')?.getBoundingClientRect();
   const bar = document.querySelector('.statusbar')?.getBoundingClientRect();
   return {
     overflow: [de.scrollWidth - de.clientWidth, de.scrollHeight - de.clientHeight],
     h1: h1s.map((h) => h.id),
+    h1Count: document.querySelectorAll('h1').length,
+    onlyH1: document.querySelector('h1')?.id || '',
+    viewTag: viewHeading ? viewHeading.tagName : '',
     small,
     unsafe,
     geometry: `viewport ${vw}x${vh}, visual ${Math.round(visualViewport.width)}x${Math.round(visualViewport.height)} scale ${visualViewport.scale.toFixed(3)}, `
@@ -116,7 +120,15 @@ try {
       const where = `${view} at ${size.width}x${size.height}`;
       if (view === 'home') console.log(`  ${size.name}: ${result.geometry}`);
       assert.deepEqual(result.overflow, [0, 0], `${where} scrolls the page`);
-      assert.deepEqual(result.h1, [`${view}-title`], `${where} needs exactly one visible h1, the view heading`);
+      assert.equal(result.h1Count, 1, `${where} should have one h1 in the document`);
+      assert.equal(result.onlyH1, 'home-title', `${where} h1 is the home wordmark`);
+      if (view === 'home') {
+        assert.deepEqual(result.h1, ['home-title'], `${where} shows the home h1`);
+        assert.equal(result.viewTag, 'H1', `${where} view heading`);
+      } else {
+        assert.deepEqual(result.h1, [], `${where} hides the home h1`);
+        assert.equal(result.viewTag, 'H2', `${where} view heading is an h2`);
+      }
       assert.deepEqual(result.small, [], `${where} has controls under 44x44 (${result.geometry})`);
       assert.deepEqual(result.unsafe, [], `${where} has controls inside the safe-area insets (${result.geometry})`);
     }
@@ -177,7 +189,7 @@ try {
     await page.getByRole('button', { name: 'Load pattern', exact: true }).click();
     await page.locator('.step').first().click();
     assert.deepEqual(errors, [], `page errors at ${size.name}`);
-    console.log(`PASS layout ${size.name} ${size.width}x${size.height}: 7 views fit, one h1 each, 44px controls, safe insets, heading focus on history; rhythm machine ${drum.overflow[1] ? `scrolls ${drum.overflow[1]}px` : 'fits'}, steps ${drum.minW}x${drum.minH}`);
+    console.log(`PASS layout ${size.name} ${size.width}x${size.height}: 7 views fit, one page h1, 44px controls, safe insets, heading focus on history; rhythm machine ${drum.overflow[1] ? `scrolls ${drum.overflow[1]}px` : 'fits'}, steps ${drum.minW}x${drum.minH}`);
     await context.close();
   }
 } finally {

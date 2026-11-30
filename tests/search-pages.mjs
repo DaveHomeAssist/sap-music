@@ -5,7 +5,7 @@ import { extname, resolve } from 'node:path';
 import { chromium } from 'playwright';
 
 const root = process.cwd();
-const mime = { '.html': 'text/html', '.jpg': 'image/jpeg', '.png': 'image/png', '.xml': 'application/xml' };
+const mime = { '.html': 'text/html', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.xml': 'application/xml' };
 const server = createServer(async (req, res) => {
   const path = resolve(root, '.' + new URL(req.url, 'http://localhost').pathname.replace(/\/$/, '/index.html'));
   if (!path.startsWith(root + '/')) return res.writeHead(403).end();

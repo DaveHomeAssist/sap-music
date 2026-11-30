@@ -11,7 +11,7 @@ Artist site for **Erosyn** (formerly **SAP, Standard Acid Procedure**), a South 
 ## Stack
 - Static HTML (no build step). Each live page is a single file with its own styles and script.
 - Vanilla JS
-- Self-hosted fonts under `fonts/`
+- Self-hosted fonts under `fonts/`. The homepage and brand guide use Inter (latin, weight axis, `font-display: swap`). The rhythm machine uses IBM Plex Mono and Space Grotesk from `fonts/fonts.css`.
 - One Vercel function under `api/` (the rhythm machine's owner-only classifier)
 - The files under `css/` belonged to the retired SAP page. No live page loads them.
 
@@ -27,7 +27,9 @@ Then open http://localhost:8000.
 Any other static server works (`npx serve`, `caddy file-server`, etc.).
 
 ## Deploy
-Production is served by Vercel, the canonical host for the site and its `api/` functions: pushes to `main` deploy `erosynmusic.com`, and PR branches get preview URLs. `standardacidprocedure.com` redirects public pages to the canonical site. Run `python3 tools/build-search-pages.py` after editing the homepage catalog or press copy. The repository no longer publishes to GitHub Pages.
+Production is served by Vercel, the canonical host for the site and its `api/` functions: pushes to `main` deploy `erosynmusic.com`, and PR branches get preview URLs. `standardacidprocedure.com` redirects public pages to the canonical site. `sap-music.vercel.app` redirects there as well; preview hosts are left alone. Unknown URLs use `404.html`. Run `python3 tools/build-search-pages.py` after editing the homepage catalog or press copy. The repository no longer publishes to GitHub Pages.
+
+Versioned files (a `-vNN` name under `erosyn/`, and every `.woff2` under `fonts/`) are cached for a year. HTML, the API, and unversioned files such as `erosyn/web/*.png` are not. Ship a new filename when one of those cached files changes. Rebuild the responsive image derivatives with `python3 tools/build-responsive-images.py` (Pillow, with AVIF support). Web Analytics and Speed Insights are included on the content pages and record visits only after both are enabled on the Vercel project.
 
 ## Press materials
 

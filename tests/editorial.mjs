@@ -8,7 +8,7 @@ const server = createServer(async (req, res) => {
   try {
     const path = resolve(root, '.' + new URL(req.url, 'http://localhost').pathname.replace(/\/$/, '/index.html'));
     if (!path.startsWith(root + '/')) { res.writeHead(403).end(); return; }
-    res.setHeader('Content-Type', ({ '.html': 'text/html', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' })[extname(path)] || 'text/plain');
+    res.setHeader('Content-Type', ({ '.html': 'text/html', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.pdf': 'application/pdf' })[extname(path)] || 'text/plain');
     res.end(await readFile(path));
   } catch { res.writeHead(404).end(); }
 });

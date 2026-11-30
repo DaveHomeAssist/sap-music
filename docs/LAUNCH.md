@@ -14,7 +14,7 @@ Make the official launch easy to find: feature Scorcher on the homepage, cue it 
 ## Acceptance
 
 - A new visitor sees the launch and can choose Spotify, Apple Music, or SoundCloud from Home.
-- Scorcher is the first of 11 tracks; its actual cover, date, runtime and SoundCloud URL agree with the deck.
+- Scorcher is the first of 11 releases; its actual cover, date, runtime and SoundCloud URL agree with the deck.
 - Existing visitors retain their saved track selection; no third-party player loads before Play.
 - Home and Music remain usable in both themes at phone, landscape, desktop and ultrawide sizes. The document has no page overflow.
 - Canonical, social and recording metadata use erosynmusic.com. The old domain continues to work; no hosting redirects or legacy SAP pages change.
@@ -24,7 +24,7 @@ Make the official launch easy to find: feature Scorcher on the homepage, cue it 
 
 An information pass compared the site with each public source. Nothing on the public pages needed to change.
 
-- SoundCloud: the profile lists 11 tracks and the newest is still Scorcher (November 5). All 11 titles, release months and runtimes in the Music view match their track pages. The profile reads "Miami, FL" and "Finding beauty in the dark".
+- SoundCloud: the profile lists 11 tracks and the newest is still Scorcher (November 5). Titles and runtimes in the Music view match their track pages. The two live recordings show the night they were played (AfterJinx on 29 Dec 2025, American Grime on 11 Jul 2025) rather than the later SoundCloud upload month. The other nine keep the SoundCloud month. The profile reads "Miami, FL" and "Finding beauty in the dark". The homepage counts them as 11 releases, because the list includes sets and a mix.
 - Apple Music: the public catalog lookup for artist 6821129153 returns one release, Scorcher - Single (November 5, 2026; 210857 ms; Dubstep).
 - Spotify: the artist embed for 4wR3loMCdXnWA2GJBjaBfP lists one track, Scorcher (210857 ms).
 - No fourth platform was verified. A Deezer search for the artist and title found no listing. Keep the three listening links.

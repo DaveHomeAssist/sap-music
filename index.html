@@ -35,10 +35,11 @@
   <meta name="twitter:image" content="https://erosynmusic.com/erosyn/web/scorcher-social-1200x630.jpg">
   <meta name="twitter:image:alt" content="Scorcher by Erosyn, with the single artwork">
 
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <!-- BRAND ASSET: flat red icon mark (production PNG) -->
-  <link rel="icon" type="image/png" href="erosyn/web/erosyn-icon-red-192.png">
-  <!-- BRAND ASSET: red glow avatar, used for the home-screen icon only -->
-  <link rel="apple-touch-icon" href="erosyn/03-social/avatars/erosyn-avatar-icon-redglow-1200-v01.png">
+  <link rel="icon" type="image/png" href="erosyn/web/erosyn-icon-red-192.png" sizes="192x192">
+  <!-- BRAND ASSET: 180px home-screen icon, from the red-glow avatar -->
+  <link rel="apple-touch-icon" sizes="180x180" href="erosyn/web/apple-touch-icon-180-v01.png">
 
   <script type="application/ld+json">
 {
@@ -46,7 +47,7 @@
   "@type": "MusicRecording",
   "name": "Scorcher",
   "description": "Scorcher is out now. Miami bass music from Erosyn, the producer and DJ formerly known as SAP.",
-  "genre": "Bass music",
+  "genre": "Dubstep",
   "@id": "https://erosynmusic.com/music/scorcher/#recording",
   "url": "https://erosynmusic.com/music/scorcher/",
   "datePublished": "2026-11-05",
@@ -61,7 +62,9 @@
     "sameAs": [
       "https://soundcloud.com/erosynmusic",
       "https://open.spotify.com/artist/4wR3loMCdXnWA2GJBjaBfP",
-      "https://music.apple.com/us/artist/erosyn/6821129153"
+      "https://music.apple.com/us/artist/erosyn/6821129153",
+      "https://www.instagram.com/erosynmusic/",
+      "https://www.threads.com/@erosynmusic"
     ]
   },
   "sameAs": [
@@ -71,6 +74,29 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  "@id": "https://erosynmusic.com/#artist",
+  "name": "Erosyn",
+  "alternateName": ["SAP", "Standard Acid Procedure"],
+  "url": "https://erosynmusic.com/",
+  "genre": "Bass music",
+  "description": "Miami bass music producer and DJ, formerly known as SAP.",
+  "sameAs": [
+    "https://soundcloud.com/erosynmusic",
+    "https://open.spotify.com/artist/4wR3loMCdXnWA2GJBjaBfP",
+    "https://music.apple.com/us/artist/erosyn/6821129153",
+    "https://www.instagram.com/erosynmusic/",
+    "https://www.threads.com/@erosynmusic"
+  ]
+}
+  </script>
+
+  <script defer src="/js/vercel-analytics.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
 
   <!-- BRAND COLOR SOURCE: Erosyn brand system v01 -->
   <style>
@@ -80,8 +106,10 @@
     :root {
       --void-black: #050505;
       --signal-red: #ff1b1b;
+      /* 2.39:1 on void black, so this red is a fill and a light-surface accent, never text on black. */
       --bloodline-red: #9e0018;
       --bone-white: #f4efe7;
+      /* 5.9:1 on void. Light theme overrides it: #8a8a8a is only 3.0:1 on bone. */
       --static-gray: #8a8a8a;
       --warning-amber: #ff9b2f;
 
@@ -89,7 +117,7 @@
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --font-blackletter: "Old English Text MT", "UnifrakturMaguntia", "Luminari", "Palatino Linotype", "Book Antiqua", Georgia, serif;
 
-      --fs-meta: .6875rem;
+      --fs-meta: .75rem;
       --fs-body: clamp(.9375rem, .9rem + .15vw, 1rem);
       --fs-lead: clamp(1rem, .95rem + .3vw, 1.1875rem);
       --fs-view: clamp(1.75rem, 1.15rem + 1.9vw, 2.875rem);
@@ -122,6 +150,15 @@
       --t-feedback: 180ms;
       --ease: cubic-bezier(.2, .7, .2, 1);
       --ease-exit: cubic-bezier(.4, 0, 1, 1);
+    }
+
+    @font-face {
+      font-family: Inter;
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("fonts/inter-latin-wght-normal-v5.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
 
     /* 2. THEME TOKENS — dark is canonical; .scheme-dark pins dark inside the light theme */
@@ -160,6 +197,7 @@
       --border-strong: rgba(5, 5, 5, .32);
       --grid-line: rgba(5, 5, 5, .045);
       --accent-text: var(--bloodline-red);
+      --static-gray: #5c5752;
       --header-bg: #efe8dd;
       --shadow: 0 18px 44px rgba(40, 24, 12, .14);
       --shadow-sm: 0 6px 16px rgba(40, 24, 12, .1);
@@ -179,6 +217,7 @@
         --border-strong: rgba(5, 5, 5, .32);
         --grid-line: rgba(5, 5, 5, .045);
         --accent-text: var(--bloodline-red);
+        --static-gray: #5c5752;
         --header-bg: #efe8dd;
         --shadow: 0 18px 44px rgba(40, 24, 12, .14);
         --shadow-sm: 0 6px 16px rgba(40, 24, 12, .1);
@@ -232,6 +271,11 @@
 
     img {
       height: auto;
+    }
+
+    /* Keep absolute and flex children positioned against their real parent. */
+    picture {
+      display: contents;
     }
 
     a {
@@ -463,7 +507,7 @@
       border-radius: var(--radius-sm);
       color: var(--text);
       font-family: var(--font-mono);
-      font-size: .6875rem;
+      font-size: .75rem;
       font-weight: 700;
       letter-spacing: .1em;
       text-decoration: none;
@@ -575,7 +619,7 @@
       border-radius: var(--radius-sm);
       background: transparent;
       font-family: var(--font-mono);
-      font-size: .6875rem;
+      font-size: .75rem;
       font-weight: 700;
       letter-spacing: .12em;
       text-transform: uppercase;
@@ -1044,7 +1088,7 @@
       }
 
       .app .browser__label {
-        font-size: .6875rem;
+        font-size: .75rem;
         letter-spacing: .02em;
       }
     }
@@ -1095,7 +1139,7 @@
       background: var(--bg-alt);
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: .6875rem;
+      font-size: .75rem;
       letter-spacing: .08em;
       text-transform: uppercase;
     }
@@ -1340,7 +1384,7 @@
       gap: .55rem;
       color: var(--accent-text);
       font-family: var(--font-mono);
-      font-size: .6875rem;
+      font-size: .75rem;
       font-weight: 700;
       letter-spacing: .14em;
       text-transform: uppercase;
@@ -1400,7 +1444,7 @@
       background: var(--surface-raised);
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: .625rem;
+      font-size: .75rem;
       letter-spacing: .14em;
       text-transform: uppercase;
     }
@@ -1652,7 +1696,7 @@
       padding-top: .9rem;
       border-top: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: .625rem;
+      font-size: .75rem;
       letter-spacing: .12em;
       text-transform: uppercase;
     }
@@ -1764,7 +1808,7 @@
       background: rgba(14, 12, 12, .8);
       color: #d9d1c8;
       font-family: var(--font-mono);
-      font-size: .625rem;
+      font-size: .75rem;
       white-space: nowrap;
     }
 
@@ -1833,6 +1877,7 @@
     }
 
     .clip--blood {
+      /* Bloodline is the fill. The label stays bone so the red is never the text. */
       --c: var(--bloodline-red);
       color: rgba(244, 239, 231, .85);
     }
@@ -2018,7 +2063,7 @@
     .track__num {
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: .6875rem;
+      font-size: .75rem;
       font-variant-numeric: tabular-nums;
     }
 
@@ -3038,7 +3083,7 @@
       background: transparent;
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: .6875rem;
+      font-size: .75rem;
       font-weight: 700;
       letter-spacing: .12em;
       text-transform: uppercase;
@@ -3595,7 +3640,7 @@
       background: var(--signal-red);
       color: var(--void-black);
       font-family: var(--font-mono);
-      font-size: .6875rem;
+      font-size: .75rem;
       line-height: 1;
     }
 
@@ -3996,7 +4041,7 @@
     .status__next b {
       color: var(--accent-text);
       font-family: var(--font-mono);
-      font-size: .6875rem;
+      font-size: .75rem;
       font-weight: 700;
       letter-spacing: .12em;
       text-transform: uppercase;
@@ -4679,6 +4724,9 @@
         const buttons = Array.from(list.querySelectorAll('[data-track]'));
         const art = document.getElementById('deck-art');
         const artFrame = art ? art.closest('[data-fallback]') : null;
+        const artSources = art && art.parentElement && art.parentElement.tagName === 'PICTURE'
+          ? [...art.parentElement.querySelectorAll('source')].map((source) => source.cloneNode())
+          : [];
         const link = document.getElementById('deck-link');
         const linkContext = document.getElementById('deck-link-context');
         const playButton = document.getElementById('deck-play');
@@ -4774,6 +4822,13 @@
           if (text.end) text.end.textContent = data.runtime;
           if (art && art.getAttribute('src') !== data.art) {
             if (artFrame) artFrame.classList.remove('is-missing');
+            const picture = art.parentElement && art.parentElement.tagName === 'PICTURE' ? art.parentElement : null;
+            if (picture) {
+              picture.querySelectorAll('source').forEach((source) => source.remove());
+              if (data.art.endsWith('/scorcher.jpg')) {
+                artSources.forEach((source) => picture.insertBefore(source.cloneNode(), art));
+              }
+            }
             art.setAttribute('src', data.art);
           }
           if (art) art.alt = data.artAlt;
@@ -5580,9 +5635,17 @@
 
       <a class="brand" href="#home" data-fallback>
         <!-- BRAND ASSET: primary Erosyn production wordmark (white, for dark backgrounds) -->
-        <img class="logo-on-dark" src="erosyn/web/erosyn-wordmark-white-800.png" alt="Erosyn — home" width="800" height="490" decoding="async">
+        <picture>
+          <source type="image/avif" srcset="erosyn/web/erosyn-wordmark-white-160-v01.avif 160w, erosyn/web/erosyn-wordmark-white-320-v01.avif 320w, erosyn/web/erosyn-wordmark-white-480-v01.avif 480w" sizes="(max-width: 767.98px) 72px, 82px">
+          <source type="image/webp" srcset="erosyn/web/erosyn-wordmark-white-160-v01.webp 160w, erosyn/web/erosyn-wordmark-white-320-v01.webp 320w, erosyn/web/erosyn-wordmark-white-480-v01.webp 480w" sizes="(max-width: 767.98px) 72px, 82px">
+          <img class="logo-on-dark" src="erosyn/web/erosyn-wordmark-white-800.png" alt="Erosyn — home" width="800" height="490" decoding="async">
+        </picture>
         <!-- BRAND ASSET: Erosyn production wordmark (black, for the light theme) -->
-        <img class="logo-on-light" src="erosyn/web/erosyn-wordmark-black-800.png" alt="Erosyn — home" width="800" height="490" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/avif" srcset="erosyn/web/erosyn-wordmark-black-160-v01.avif 160w, erosyn/web/erosyn-wordmark-black-320-v01.avif 320w, erosyn/web/erosyn-wordmark-black-480-v01.avif 480w" sizes="(max-width: 767.98px) 72px, 82px">
+          <source type="image/webp" srcset="erosyn/web/erosyn-wordmark-black-160-v01.webp 160w, erosyn/web/erosyn-wordmark-black-320-v01.webp 320w, erosyn/web/erosyn-wordmark-black-480-v01.webp 480w" sizes="(max-width: 767.98px) 72px, 82px">
+          <img class="logo-on-light" src="erosyn/web/erosyn-wordmark-black-800.png" alt="Erosyn — home" width="800" height="490" decoding="async">
+        </picture>
         <span class="brand__fallback" aria-hidden="true"><span>E</span>rosyn</span>
       </a>
 
@@ -5676,7 +5739,11 @@
 
           <div class="home__grid">
             <div class="panel home__id">
-              <img class="hero__cover" src="erosyn/web/releases/scorcher.jpg" alt="Scorcher single cover" width="500" height="500" fetchpriority="high" decoding="async">
+              <picture>
+                <source type="image/avif" srcset="erosyn/web/scorcher-96-v01.avif 96w, erosyn/web/scorcher-160-v01.avif 160w, erosyn/web/scorcher-240-v01.avif 240w, erosyn/web/scorcher-400-v01.avif 400w, erosyn/web/scorcher-500-v01.avif 500w" sizes="(min-width: 1024px) 420px, 200px">
+                <source type="image/webp" srcset="erosyn/web/scorcher-96-v01.webp 96w, erosyn/web/scorcher-160-v01.webp 160w, erosyn/web/scorcher-240-v01.webp 240w, erosyn/web/scorcher-400-v01.webp 400w, erosyn/web/scorcher-500-v01.webp 500w" sizes="(min-width: 1024px) 420px, 200px">
+                <img class="hero__cover" src="erosyn/web/releases/scorcher.jpg" alt="Scorcher single cover" width="500" height="500" fetchpriority="high" decoding="async">
+              </picture>
               <p class="hero__meta mono">
                 <span class="hero__dot" aria-hidden="true"></span>
                 <span>New single</span><span class="sep" aria-hidden="true">/</span><time datetime="2026-11-05">5 November 2026</time>
@@ -5685,7 +5752,11 @@
               <h1 class="hero__title" id="home-title" tabindex="-1" data-view-heading>
                 <span class="wordmark" data-fallback>
                   <!-- BRAND ASSET: primary Erosyn production wordmark -->
-                  <img class="wordmark__img" src="erosyn/web/erosyn-wordmark-white-800.png" alt="Erosyn" width="800" height="490" decoding="async">
+                  <picture>
+                    <source type="image/avif" srcset="erosyn/web/erosyn-wordmark-white-160-v01.avif 160w, erosyn/web/erosyn-wordmark-white-320-v01.avif 320w, erosyn/web/erosyn-wordmark-white-480-v01.avif 480w" sizes="144px">
+                    <source type="image/webp" srcset="erosyn/web/erosyn-wordmark-white-160-v01.webp 160w, erosyn/web/erosyn-wordmark-white-320-v01.webp 320w, erosyn/web/erosyn-wordmark-white-480-v01.webp 480w" sizes="144px">
+                    <img class="wordmark__img" src="erosyn/web/erosyn-wordmark-white-800.png" alt="Erosyn" width="800" height="490" decoding="async" fetchpriority="high">
+                  </picture>
                   <span class="wordmark__fallback" aria-hidden="true">Erosyn</span>
                 </span>
               </h1>
@@ -5752,7 +5823,7 @@
           <header class="view__head">
             <div>
               <p class="view__idx">02 / Tracks, flips &amp; sets</p>
-              <h1 class="view__title" id="music-title" tabindex="-1" data-view-heading>Music</h1>
+              <h2 class="view__title" id="music-title" tabindex="-1" data-view-heading>Music</h2>
             </div>
             <p class="view__desc">Scorcher is out on <a href="https://open.spotify.com/track/6bCqCFf0fjrOiBsiZHSq1j" target="_blank" rel="noopener">Spotify<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://music.apple.com/us/album/scorcher/6821793136?i=6821793137" target="_blank" rel="noopener">Apple Music<span class="visually-hidden"> (opens in a new tab)</span></a> and <a href="https://soundcloud.com/erosynmusic/scorcher" target="_blank" rel="noopener">SoundCloud<span class="visually-hidden"> (opens in a new tab)</span></a>. Everything else lives on <a href="https://soundcloud.com/erosynmusic" target="_blank" rel="noopener">SoundCloud<span class="visually-hidden"> (opens in a new tab)</span></a>, a lot of it as free downloads. Open the <a href="/music/">shareable music catalog</a> or make a beat on the <a href="drum-machine.html">rhythm machine</a>.</p>
           </header>
@@ -5760,7 +5831,7 @@
           <!-- Scorcher verified against SoundCloud on 2026-11-05; existing catalog retained. Scorcher is also verified on Spotify and Apple Music; see docs/LAUNCH.md. -->
           <div class="music view__body">
             <div class="panel clips">
-              <div class="panel__bar"><span><b>Tracks, flips &amp; sets</b></span><span>11 tracks</span></div>
+              <div class="panel__bar"><span><b>Tracks, flips &amp; sets</b></span><span>11 releases</span></div>
               <h2 class="visually-hidden">Releases</h2>
               <ol class="tracks">
                 <li class="track">
@@ -5770,7 +5841,11 @@
                     data-art="erosyn/web/releases/scorcher.jpg" data-art-alt="Scorcher single cover" data-href="https://soundcloud.com/erosynmusic/scorcher">
                     <span class="track__num">01</span>
                     <span class="track__thumb art art--cover" data-fallback>
-                      <img src="erosyn/web/releases/scorcher.jpg" alt="" width="500" height="500" loading="lazy" decoding="async">
+                      <picture>
+                        <source type="image/avif" srcset="erosyn/web/scorcher-96-v01.avif 96w, erosyn/web/scorcher-160-v01.avif 160w, erosyn/web/scorcher-240-v01.avif 240w, erosyn/web/scorcher-400-v01.avif 400w, erosyn/web/scorcher-500-v01.avif 500w" sizes="48px">
+                        <source type="image/webp" srcset="erosyn/web/scorcher-96-v01.webp 96w, erosyn/web/scorcher-160-v01.webp 160w, erosyn/web/scorcher-240-v01.webp 240w, erosyn/web/scorcher-400-v01.webp 400w, erosyn/web/scorcher-500-v01.webp 500w" sizes="48px">
+                        <img src="erosyn/web/releases/scorcher.jpg" alt="" width="500" height="500" loading="lazy" decoding="async">
+                      </picture>
                     </span>
                     <span class="track__main">
                       <span class="track__title">Scorcher</span>
@@ -5882,7 +5957,7 @@
                     data-index="06"
                     data-title="AfterJinx Set (12/29/2025)"
                     data-type="Live set"
-                    data-date="Jan 2026"
+                    data-date="29 Dec 2025"
                     data-runtime="44:43"
                     data-desc="My set from AfterJinx in Philly. Hauled it up from Miami into the cold (winter people are psychopaths), so I had to bring some heat."
                     data-art="erosyn/web/releases/sap-afterjinx-set-12292025.jpg"
@@ -5894,7 +5969,7 @@
                     </span>
                     <span class="track__main">
                       <span class="track__title">AfterJinx Set (12/29/2025)</span>
-                      <span class="track__meta">Live set · Jan 2026 · 44:43</span>
+                      <span class="track__meta">Live set · 29 Dec 2025 · 44:43</span>
                       <span class="track__desc">My set from AfterJinx in Philly. Hauled it up from Miami into the cold (winter people are psychopaths), so I had to bring some heat.</span>
                       <span class="track__len" style="--len:0.736" aria-hidden="true"></span>
                     </span>
@@ -5978,7 +6053,7 @@
                     data-index="10"
                     data-title="American Grime @ Lost City Brewery (7/11/2025)"
                     data-type="Live set"
-                    data-date="Sep 2025"
+                    data-date="11 Jul 2025"
                     data-runtime="1:00:43"
                     data-desc="My opening set for American Grime in July 2025. Took me forever to get it uploaded, but here it is. Full setlist on SoundCloud."
                     data-art="erosyn/web/erosyn-cover-ep-warehouse-800.jpg"
@@ -5990,7 +6065,7 @@
                     </span>
                     <span class="track__main">
                       <span class="track__title">American Grime @ Lost City Brewery (7/11/2025)</span>
-                      <span class="track__meta">Live set · Sep 2025 · 1:00:43</span>
+                      <span class="track__meta">Live set · 11 Jul 2025 · 1:00:43</span>
                       <span class="track__desc">My opening set for American Grime in July 2025. Took me forever to get it uploaded, but here it is. Full setlist on SoundCloud.</span>
                       <span class="track__len" style="--len:1.0" aria-hidden="true"></span>
                     </span>
@@ -6039,7 +6114,11 @@
 
               <div class="deck__body">
                 <div class="deck__art art art--cover" data-fallback>
-                  <img id="deck-art" src="erosyn/web/releases/scorcher.jpg" alt="Scorcher single cover" width="500" height="500" loading="lazy" decoding="async">
+                  <picture>
+                    <source type="image/avif" srcset="erosyn/web/scorcher-96-v01.avif 96w, erosyn/web/scorcher-160-v01.avif 160w, erosyn/web/scorcher-240-v01.avif 240w, erosyn/web/scorcher-400-v01.avif 400w, erosyn/web/scorcher-500-v01.avif 500w" sizes="(min-width: 1024px) 280px, 70vw">
+                    <source type="image/webp" srcset="erosyn/web/scorcher-96-v01.webp 96w, erosyn/web/scorcher-160-v01.webp 160w, erosyn/web/scorcher-240-v01.webp 240w, erosyn/web/scorcher-400-v01.webp 400w, erosyn/web/scorcher-500-v01.webp 500w" sizes="(min-width: 1024px) 280px, 70vw">
+                    <img id="deck-art" src="erosyn/web/releases/scorcher.jpg" alt="Scorcher single cover" width="500" height="500" loading="lazy" decoding="async">
+                  </picture>
                 </div>
                 <div class="deck__info">
                   <p class="deck__index mono" id="deck-index">Track 01 / 11</p>
@@ -6089,7 +6168,7 @@
           <header class="view__head">
             <div>
               <p class="view__idx">03 / Covers &amp; art</p>
-              <h1 class="view__title" id="visuals-title" tabindex="-1" data-view-heading>Visuals</h1>
+              <h2 class="view__title" id="visuals-title" tabindex="-1" data-view-heading>Visuals</h2>
             </div>
             <p class="view__desc">Every cover so far, from SAP-era flips to Scorcher. Tap one to see it big.</p>
           </header>
@@ -6105,7 +6184,11 @@
                 data-modal-alt="Cover art for Scorcher"
                 data-modal-desc="That's hot...">
                 <span class="pad__frame art art--cover" data-fallback>
-                  <img src="erosyn/web/releases/scorcher.jpg" alt="" width="500" height="500" loading="lazy" decoding="async">
+                  <picture>
+                    <source type="image/avif" srcset="erosyn/web/scorcher-96-v01.avif 96w, erosyn/web/scorcher-160-v01.avif 160w, erosyn/web/scorcher-240-v01.avif 240w, erosyn/web/scorcher-400-v01.avif 400w, erosyn/web/scorcher-500-v01.avif 500w" sizes="(min-width: 1024px) 240px, (min-width: 768px) 200px, 45vw">
+                    <source type="image/webp" srcset="erosyn/web/scorcher-96-v01.webp 96w, erosyn/web/scorcher-160-v01.webp 160w, erosyn/web/scorcher-240-v01.webp 240w, erosyn/web/scorcher-400-v01.webp 400w, erosyn/web/scorcher-500-v01.webp 500w" sizes="(min-width: 1024px) 240px, (min-width: 768px) 200px, 45vw">
+                    <img src="erosyn/web/releases/scorcher.jpg" alt="" width="500" height="500" loading="lazy" decoding="async">
+                  </picture>
                   <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">scorcher.jpg</span></span>
                 </span>
                 <span class="pad__idx" aria-hidden="true">V/01</span>
@@ -6352,7 +6435,7 @@
           <header class="view__head">
             <div>
               <p class="view__idx">04 / Connor</p>
-              <h1 class="view__title" id="about-title" tabindex="-1" data-view-heading>About</h1>
+              <h2 class="view__title" id="about-title" tabindex="-1" data-view-heading>About</h2>
             </div>
             <p class="view__desc">Based in Miami. Previously SAP.</p>
           </header>
@@ -6417,7 +6500,7 @@
           <header class="view__head">
             <div>
               <p class="view__idx">05 / Where I've played</p>
-              <h1 class="view__title" id="shows-title" tabindex="-1" data-view-heading>Shows</h1>
+              <h2 class="view__title" id="shows-title" tabindex="-1" data-view-heading>Shows</h2>
             </div>
             <p class="view__desc">New dates go up here as soon as they're locked in. Until then, here's where I've been.</p>
           </header>
@@ -6480,7 +6563,7 @@
           <header class="view__head">
             <div>
               <p class="view__idx">06 / Bio &amp; downloads</p>
-              <h1 class="view__title" id="press-title" tabindex="-1" data-view-heading>Press</h1>
+              <h2 class="view__title" id="press-title" tabindex="-1" data-view-heading>Press</h2>
             </div>
             <p class="view__desc">Bio, links, photos and promoter files for your feature or show announcement. <a href="/press/">Share the press kit</a>.</p>
           </header>
@@ -6528,7 +6611,7 @@
           <header class="view__head">
             <div>
               <p class="view__idx">07 / Say hi</p>
-              <h1 class="view__title" id="contact-title" tabindex="-1" data-view-heading>Contact</h1>
+              <h2 class="view__title" id="contact-title" tabindex="-1" data-view-heading>Contact</h2>
             </div>
             <p class="view__desc">Bookings, press, collabs, or just telling me a track slapped. It all lands in the same inbox.</p>
           </header>
@@ -6623,7 +6706,11 @@
     <footer class="statusbar">
       <span class="status__icon" data-fallback>
         <!-- BRAND ASSET: flat red icon mark -->
-        <img src="erosyn/web/erosyn-icon-red-192.png" alt="" width="192" height="192" decoding="async">
+        <picture>
+          <source type="image/avif" srcset="erosyn/web/erosyn-icon-red-64-v01.avif 64w, erosyn/web/erosyn-icon-red-96-v01.avif 96w" sizes="28px">
+          <source type="image/webp" srcset="erosyn/web/erosyn-icon-red-64-v01.webp 64w, erosyn/web/erosyn-icon-red-96-v01.webp 96w" sizes="28px">
+          <img src="erosyn/web/erosyn-icon-red-192.png" alt="" width="192" height="192" decoding="async">
+        </picture>
       </span>
 
       <div class="transport" role="group" aria-label="Transport">

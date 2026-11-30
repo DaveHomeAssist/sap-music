@@ -57,8 +57,56 @@ CSS = """
   .catalog li { margin-block: .65rem; padding: .65rem .75rem; border-left: 2px solid #a92b42; background: #23121a; overflow-wrap: anywhere; }
   .track-meta { display: block; color: #e0cbd1; font-size: .9rem; }
   footer { padding-block: 1rem; }
+  picture { display: contents; }
   @media (max-width: 44rem) { .split { grid-template-columns: 1fr; } .brand { margin-right: .5rem; } }
 """
+
+ANALYTICS = """  <script defer src="/js/vercel-analytics.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+"""
+
+ARTIST = """  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  "@id": "https://erosynmusic.com/#artist",
+  "name": "Erosyn",
+  "alternateName": ["SAP", "Standard Acid Procedure"],
+  "url": "https://erosynmusic.com/",
+  "genre": "Bass music",
+  "description": "Miami bass music producer and DJ, formerly known as SAP.",
+  "sameAs": [
+    "https://soundcloud.com/erosynmusic",
+    "https://open.spotify.com/artist/4wR3loMCdXnWA2GJBjaBfP",
+    "https://music.apple.com/us/artist/erosyn/6821129153",
+    "https://www.instagram.com/erosynmusic/",
+    "https://www.threads.com/@erosynmusic"
+  ]
+}
+  </script>
+"""
+
+
+def responsive(prefix, widths, fallback, alt, width, height, sizes, extra=""):
+    avif = ", ".join(f"{prefix}-{w}-v01.avif {w}w" for w in widths)
+    webp = ", ".join(f"{prefix}-{w}-v01.webp {w}w" for w in widths)
+    attrs = f' src="{fallback}" alt="{escape(alt)}" width="{width}" height="{height}"'
+    if extra:
+        attrs += " " + extra
+    return (
+        "<picture>"
+        f'<source type="image/avif" srcset="{avif}" sizes="{sizes}">'
+        f'<source type="image/webp" srcset="{webp}" sizes="{sizes}">'
+        f"<img{attrs}>"
+        "</picture>"
+    )
+
+
+LOGO = responsive(
+    WEB + "erosyn-wordmark-white", [160, 320, 480], WEB + "erosyn-wordmark-white-800.png",
+    "Erosyn home", 78, 48, "78px",
+)
 
 
 def nav_link(path, label, current):
@@ -82,7 +130,9 @@ def page(path, title, description, body, image, image_alt, schema="", share_size
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(description)}">
   <link rel="canonical" href="{ORIGIN}{path}">
-  <link rel="icon" href="{WEB}erosyn-icon-red-192.png" type="image/png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="{WEB}erosyn-icon-red-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="{WEB}apple-touch-icon-180-v01.png" sizes="180x180">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Erosyn">
   <meta property="og:title" content="{escape(title)}">
@@ -95,12 +145,12 @@ def page(path, title, description, body, image, image_alt, schema="", share_size
   <meta name="twitter:description" content="{escape(description)}">
   <meta name="twitter:image" content="{ORIGIN}{image}">
   <meta name="twitter:image:alt" content="{escape(image_alt)}">
-{schema}  <style>{CSS}  </style>
+{schema}{ANALYTICS}  <style>{CSS}  </style>
 </head>
 <body>
   <header class="site-header">
     <nav class="wrap" aria-label="Primary">
-      <a class="brand" href="/"><img src="{WEB}erosyn-wordmark-white-800.png" alt="Erosyn home" width="78" height="48"></a>
+      <a class="brand" href="/">{LOGO}</a>
       {nav_link("/music/", "Music", path)}
       {nav_link("/music/scorcher/", "Scorcher", path)}
       {nav_link("/press/", "Press kit", path)}
@@ -137,7 +187,7 @@ release_body = f"""    <div class="split">
 {listen}
         <p><a href="/#music">Open the Erosyn player</a> · <a href="/music/">Browse the music catalog</a></p>
       </div>
-      <img class="art" src="{WEB}releases/scorcher.jpg" width="500" height="500" alt="Scorcher single cover" fetchpriority="high">
+      {responsive(WEB + "scorcher", [240, 400, 500], WEB + "releases/scorcher.jpg", "Scorcher single cover", 500, 500, "(min-width: 44rem) 28rem, 90vw", 'class="art" fetchpriority="high"')}
     </div>"""
 
 rows = []
@@ -169,18 +219,18 @@ press_body = f"""    <div class="split">
         <p>{escape(KIT["booking"])}</p>
         <p><a href="/#contact">Open the inquiry form</a> · <a href="mailto:{escape(KIT["email"])}">{escape(KIT["email"])}</a></p>
       </div>
-      <img class="art" src="{press_photo}" width="1000" height="1000" alt="Erosyn press portrait">
+      {responsive(WEB + "erosyn-press-photo-square", [480, 800, 1000], press_photo, "Erosyn press portrait", 1000, 1000, "(min-width: 44rem) 28rem, 90vw", 'class="art"')}
     </div>"""
 
 pages = {
     "/music/": page("/music/", "Erosyn Music | Tracks, Flips & DJ Sets",
-                    "Explore Scorcher, bass music flips, mixes and live DJ sets from Miami producer Erosyn.", catalog_body, share, share_alt, share_size=(1200, 630)),
+                    "Explore Scorcher, bass music flips, mixes and live DJ sets from Miami producer Erosyn.", catalog_body, share, share_alt, ARTIST, (1200, 630)),
     "/music/scorcher/": page("/music/scorcher/", "Scorcher by Erosyn | Dubstep Single",
                              "Listen to Scorcher, the dubstep single from Miami producer Erosyn, on Spotify, Apple Music and SoundCloud.",
                              release_body, share, share_alt, f'  <script type="application/ld+json">\n{RECORDING}\n  </script>\n', (1200, 630)),
     "/press/": page("/press/", "Erosyn Press Kit | Miami Bass Producer & DJ",
                     "Download Erosyn’s official artist bio, press sheet, photos and promoter files. Booking and press contact for the Miami bass producer and DJ.",
-                    press_body, press_photo_wide, "Erosyn press portrait"),
+                    press_body, press_photo_wide, "Erosyn press portrait", ARTIST, (1400, 788)),
 }
 
 
