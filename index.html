@@ -2919,30 +2919,44 @@
 
     .show {
       display: grid;
-      grid-template-columns: 3.75rem minmax(0, 1fr);
+      grid-template-columns: 4.25rem minmax(0, 1fr);
       grid-template-areas:
         "date where"
         "date status"
         "date action";
-      gap: .35rem .9rem;
-      align-items: center;
-      padding: .8rem;
+      gap: .4rem 1rem;
+      align-items: start;
+      padding: .85rem .8rem;
       border-bottom: 1px solid var(--border);
     }
 
+    /* Fixed rail: weekday, day, month and year each get a line, then a rule before the venue. */
     .show__date {
-      display: grid;
+      display: flex;
       grid-area: date;
       align-self: start;
-      justify-items: start;
+      align-items: flex-start;
+      min-width: 0;
+      padding: .05rem .7rem .05rem 0;
+      border-right: 1px solid var(--border);
+    }
+
+    .show__date time {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .35rem;
+      min-width: 0;
       font-variant-numeric: tabular-nums;
     }
 
     .show__weekday,
-    .show__month {
+    .show__month,
+    .show__year {
       font-family: var(--font-mono);
       font-size: .625rem;
       letter-spacing: .12em;
+      line-height: 1.15;
       text-transform: uppercase;
     }
 
@@ -2958,7 +2972,8 @@
       line-height: 1;
     }
 
-    .show__month {
+    .show__month,
+    .show__year {
       color: var(--muted);
     }
 
@@ -2996,13 +3011,15 @@
 
     @media (min-width: 768px) {
       .show {
-        grid-template-columns: 5.5rem minmax(0, 1.25fr) minmax(0, 1fr) auto;
+        grid-template-columns: 4.75rem minmax(0, 1.25fr) minmax(0, 1fr) auto;
         grid-template-areas: "date where status action";
-        gap: .9rem 1.25rem;
+        gap: 0 1.25rem;
+        align-items: center;
       }
 
       .show__date {
         align-self: center;
+        padding-right: .85rem;
       }
 
       .show .ext-link {
@@ -6270,7 +6287,7 @@
               <ol class="show-list" id="past-sets">
                 <li class="show">
                   <div class="show__date">
-                    <time datetime="2025-12-29"><span class="show__weekday">Mon</span><span class="show__day">29</span><span class="show__month">Dec 2025</span></time>
+                    <time datetime="2025-12-29"><span class="show__weekday">Mon</span> <span class="show__day">29</span> <span class="show__month">Dec</span> <span class="show__year">2025</span></time>
                   </div>
                   <div class="show__where">
                     <p class="show__city">AfterJinx, Philadelphia</p>
@@ -6280,7 +6297,7 @@
                 </li>
                 <li class="show">
                   <div class="show__date">
-                    <time datetime="2025-07-11"><span class="show__weekday">Fri</span><span class="show__day">11</span><span class="show__month">Jul 2025</span></time>
+                    <time datetime="2025-07-11"><span class="show__weekday">Fri</span> <span class="show__day">11</span> <span class="show__month">Jul</span> <span class="show__year">2025</span></time>
                   </div>
                   <div class="show__where">
                     <p class="show__city">Lost City Brewery</p>

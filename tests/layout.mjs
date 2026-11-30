@@ -1,4 +1,6 @@
 // Phone, landscape and desktop layout checks for the homepage and the rhythm machine.
+// Shows dates: the weekday, day, month and year stay stacked inside the date rail
+// at 360, 390, 430 and desktop, in both themes, with a gap before the venue.
 //
 // Homepage, every view at five sizes: no page scroll, one h1 for the page (the
 // home wordmark) and an h2 for every other view heading, every visible control at least 44x44 CSS px, and nothing
@@ -191,6 +193,56 @@ try {
     assert.deepEqual(errors, [], `page errors at ${size.name}`);
     console.log(`PASS layout ${size.name} ${size.width}x${size.height}: 7 views fit, one page h1, 44px controls, safe insets, heading focus on history; rhythm machine ${drum.overflow[1] ? `scrolls ${drum.overflow[1]}px` : 'fits'}, steps ${drum.minW}x${drum.minH}`);
     await context.close();
+  }
+
+  // The Shows date rail: parts stack, stay clear of the rule, and leave a gap before the venue.
+  function auditShowDates() {
+    const problems = [];
+    const de = document.documentElement;
+    if (de.scrollWidth - de.clientWidth > 0) problems.push(`page scrolls sideways by ${de.scrollWidth - de.clientWidth}px`);
+    const rows = [...document.querySelectorAll('#past-sets .show')].filter((row) => !row.hidden && row.getBoundingClientRect().height > 0);
+    if (rows.length < 2) problems.push(`expected past sets, found ${rows.length}`);
+    const overlaps = (a, b) => a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;
+    for (const row of rows) {
+      const label = row.querySelector('.show__city')?.textContent?.trim() || 'show';
+      const parts = ['weekday', 'day', 'month', 'year'].map((name) => {
+        const el = row.querySelector('.show__' + name);
+        return { name, box: el.getBoundingClientRect() };
+      });
+      const date = row.querySelector('.show__date').getBoundingClientRect();
+      const city = row.querySelector('.show__city').getBoundingClientRect();
+      const venue = row.querySelector('.show__venue').getBoundingClientRect();
+      const link = row.querySelector('a').getBoundingClientRect();
+      for (let i = 0; i < parts.length - 1; i++) {
+        const gap = parts[i + 1].box.top - parts[i].box.bottom;
+        if (gap < 4) problems.push(`${label}: ${parts[i].name} to ${parts[i + 1].name} gap is ${gap.toFixed(1)}px`);
+        if (overlaps(parts[i].box, parts[i + 1].box)) problems.push(`${label}: ${parts[i].name} overlaps ${parts[i + 1].name}`);
+      }
+      const titleGap = city.left - date.right;
+      if (titleGap < 12) problems.push(`${label}: venue is ${titleGap.toFixed(1)}px from the date`);
+      for (const part of parts) {
+        if (part.box.right > date.right - 8) problems.push(`${label}: ${part.name} is within 8px of the date rule`);
+        if (part.box.left < date.left - 0.5) problems.push(`${label}: ${part.name} leaves the date column`);
+        if (part.box.right > city.left - 8) problems.push(`${label}: ${part.name} crowds the venue`);
+      }
+      if (overlaps(date, city) || overlaps(date, venue) || overlaps(date, link)) problems.push(`${label}: date overlaps the venue or the listen link`);
+    }
+    return problems;
+  }
+
+  for (const width of [360, 390, 430, 1440]) {
+    for (const theme of ['light', 'dark']) {
+      const context = await browser.newContext({ viewport: { width, height: width === 1440 ? 900 : 844 } });
+      await context.addInitScript((value) => localStorage.setItem('erosyn-theme', value), theme);
+      const page = await context.newPage();
+      await page.goto(`${origin}/#shows`);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(200);
+      const problems = await page.evaluate(auditShowDates);
+      assert.deepEqual(problems, [], `shows dates at ${width}px ${theme}: ${problems.join('; ')}`);
+      console.log(`PASS shows dates ${width}px ${theme}`);
+      await context.close();
+    }
   }
 } finally {
   await browser.close();
