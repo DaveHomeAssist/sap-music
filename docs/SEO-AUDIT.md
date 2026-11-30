@@ -32,3 +32,11 @@ Three cold Chromium runs per version at 390×844, with 150 ms simulated network 
 - Confirm each new search landing page returns 200 and contains its main content, title, description and canonical in the initial HTML. Update sitemap entries and accurate `lastmod` values.
 - Recheck permanent redirects, existing hash bookmarks, playback and the booking entry point. Confirm the Arrangement remains beside the hero on desktop and below it on phones.
 - In Search Console, inspect the homepage and new routes, confirm the selected canonical, and compare discovery and branded queries after recrawl. Use the official artist and release profile links as reference points.
+
+
+## Implementation follow-up
+
+- Added standalone paths for the catalog, Scorcher, and the press kit. They use self-canonicals, distinct metadata, plain HTML links, and sitemap entries. The DAW views and their original hash links remain available.
+- Added a 1200×630 Scorcher share card to the homepage and release page. The original artwork remains square on the page.
+- Configured permanent redirects for duplicate HTML paths and public pages on the old SAP host. Its API path remains available for existing clients.
+- Added Google's ownership tag for the canonical HTTPS URL-prefix property. Search Console submission and Google-selected canonicals are tracked separately from deployment and crawl checks.
