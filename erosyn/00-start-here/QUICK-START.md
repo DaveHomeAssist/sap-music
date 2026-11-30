@@ -2,7 +2,7 @@
 
 ## Brand Sentence
 
-Erosyn. Finding beauty in the dark. Music and DJ sets from Miami.
+Erosyn. Finding beauty in the dark. Miami bass music. Don't worry, you're early.
 
 ## Immediate Pulls
 

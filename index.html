@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Erosyn | Scorcher out now | Hybrid Bass Producer &amp; DJ</title>
+  <title>Erosyn | Scorcher out now | Miami bass music</title>
   <!-- BRAND SWAP: final SEO description -->
-  <meta name="description" content="Scorcher is out now. Listen to Erosyn on Spotify, Apple Music and SoundCloud. Bass music from Miami. Finding beauty in the dark.">
+  <meta name="description" content="Scorcher is out now. Miami bass music from Erosyn, the producer and DJ formerly known as SAP. Listen on Spotify, Apple Music and SoundCloud.">
   <!-- BRAND SWAP: production URL -->
   <link rel="canonical" href="https://erosynmusic.com/">
   <meta name="robots" content="index, follow">
@@ -15,24 +15,24 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Erosyn">
-  <meta property="og:title" content="Erosyn | Scorcher out now">
+  <meta property="og:title" content="Erosyn | Scorcher out now | Miami bass music">
   <!-- BRAND SWAP: final SEO description -->
-  <meta property="og:description" content="Scorcher is out now. Listen to Erosyn on Spotify, Apple Music and SoundCloud. Bass music from Miami. Finding beauty in the dark.">
+  <meta property="og:description" content="Scorcher is out now. Miami bass music from Erosyn, the producer and DJ formerly known as SAP. Listen on Spotify, Apple Music and SoundCloud.">
   <!-- BRAND SWAP: production URL -->
   <meta property="og:url" content="https://erosynmusic.com/">
   <!-- BRAND SWAP: social preview image -->
   <meta property="og:image" content="https://erosynmusic.com/erosyn/03-social/banners/erosyn-hero-banner-warehouse-1920x1080-v01.png">
   <meta property="og:image:width" content="1920">
   <meta property="og:image:height" content="1080">
-  <meta property="og:image:alt" content="Erosyn warehouse hero banner">
+  <meta property="og:image:alt" content="Erosyn wordmark over a dark warehouse banner">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Erosyn | Scorcher out now">
+  <meta name="twitter:title" content="Erosyn | Scorcher out now | Miami bass music">
   <!-- BRAND SWAP: final SEO description -->
-  <meta name="twitter:description" content="Scorcher is out now. Listen to Erosyn on Spotify, Apple Music and SoundCloud. Bass music from Miami. Finding beauty in the dark.">
+  <meta name="twitter:description" content="Scorcher is out now. Miami bass music from Erosyn, the producer and DJ formerly known as SAP. Listen on Spotify, Apple Music and SoundCloud.">
   <!-- BRAND SWAP: social preview image -->
   <meta name="twitter:image" content="https://erosynmusic.com/erosyn/03-social/banners/erosyn-hero-banner-warehouse-1920x1080-v01.png">
-  <meta name="twitter:image:alt" content="Erosyn warehouse hero banner">
+  <meta name="twitter:image:alt" content="Erosyn wordmark over a dark warehouse banner">
 
   <!-- BRAND ASSET: flat red icon mark (production PNG) -->
   <link rel="icon" type="image/png" href="erosyn/web/erosyn-icon-red-192.png">
@@ -44,6 +44,8 @@
   "@context": "https://schema.org",
   "@type": "MusicRecording",
   "name": "Scorcher",
+  "description": "Scorcher is out now. Miami bass music from Erosyn, the producer and DJ formerly known as SAP.",
+  "genre": "Bass music",
   "url": "https://erosynmusic.com/#music",
   "datePublished": "2026-11-05",
   "duration": "PT3M30S",
@@ -2358,53 +2360,30 @@
     .pool {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: 170px;
+      grid-auto-rows: 168px;
       gap: var(--gap);
       margin: 0;
       padding: 0;
       list-style: none;
     }
 
-    .p-a,
-    .p-f {
-      grid-column: 1 / -1;
-    }
-
     @media (min-width: 768px) {
       .pool {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-auto-rows: 200px;
-      }
-
-      .p-a {
-        grid-column: span 2;
-      }
-
-      .p-b {
-        grid-row: span 2;
-      }
-
-      .p-f {
-        grid-column: span 2;
+        grid-auto-rows: 180px;
       }
     }
 
     @media (min-width: 1024px) {
       .pool {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-rows: repeat(2, 240px);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: minmax(132px, 22vh);
       }
 
       .app .pool {
-        grid-template-rows: repeat(2, minmax(150px, 1fr));
+        align-content: start;
+        overflow: auto;
       }
-
-      .p-a { grid-column: 1 / 3; grid-row: 1; }
-      .p-b { grid-column: 3; grid-row: 1 / 3; }
-      .p-c { grid-column: 4 / 6; grid-row: 1; }
-      .p-d { grid-column: 1; grid-row: 2; }
-      .p-e { grid-column: 2; grid-row: 2; }
-      .p-f { grid-column: 4 / 6; grid-row: 2; }
     }
 
     .pad,
@@ -2531,9 +2510,13 @@
     }
 
     .pad__title {
+      display: -webkit-box;
+      overflow: hidden;
       font-size: .875rem;
       font-weight: 800;
       line-height: 1.2;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
     }
 
     .pad__sub {
@@ -3385,6 +3368,50 @@
       font-weight: 800;
       letter-spacing: -.03em;
       line-height: 1.06;
+    }
+
+    .press-materials h3 {
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+    }
+
+    .press-materials .press-quote {
+      margin: 0;
+    }
+
+    .press-materials .press-quote p {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      line-height: 1.35;
+    }
+
+    .press-materials .press-quote figcaption {
+      margin-top: .35rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: .75rem;
+    }
+
+    .download-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    /* The press kit is taller than a laptop panel. Scroll inside the card so the downloads stay reachable. */
+    .app .press-materials .cutting--lead {
+      min-height: 0;
+    }
+
+    .app .press-materials .cutting__body {
+      justify-content: flex-start;
+      min-height: 0;
+      overflow-y: auto;
     }
 
     /* =========================================================
@@ -4258,12 +4285,12 @@
       const BASE_TITLE = document.title;
       const VIEWS = [
         { id: 'home', label: 'Home', mode: 'Start here' },
-        { id: 'music', label: 'Music', mode: 'Tracks & mixes' },
-        { id: 'visuals', label: 'Visuals', mode: 'Artwork' },
+        { id: 'music', label: 'Music', mode: 'Tracks, flips & sets' },
+        { id: 'visuals', label: 'Visuals', mode: 'Covers & art' },
         { id: 'about', label: 'About', mode: 'Connor' },
-        { id: 'shows', label: 'Shows', mode: 'Dates' },
+        { id: 'shows', label: 'Shows', mode: "Where I've played" },
         { id: 'press', label: 'Press', mode: 'Bio & downloads' },
-        { id: 'contact', label: 'Contact', mode: 'Inquiries' }
+        { id: 'contact', label: 'Contact', mode: 'Say hi' }
       ];
       const VIEW_IDS = VIEWS.map((view) => view.id);
       const viewListeners = [];
@@ -4542,6 +4569,15 @@
           }
           event.preventDefault();
           show(id, { focus: true, push: true });
+          if (link.dataset.playTrack) {
+            document.dispatchEvent(new CustomEvent('erosyn-play', { detail: link.dataset.playTrack }));
+          }
+          if (link.dataset.scrollTarget) {
+            const target = document.getElementById(link.dataset.scrollTarget);
+            if (target) {
+              target.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+            }
+          }
         });
 
         document.querySelectorAll('[data-step]').forEach((button) => {
@@ -4756,7 +4792,7 @@
           } else if (live) {
             live.textContent = `${data.title} selected. Press Play here to listen.`;
           }
-          if (stacked.matches) {
+          if (stacked.matches && !(options && options.scroll === false)) {
             deck.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
           }
         };
@@ -4771,6 +4807,19 @@
         if (playButton) {
           playButton.addEventListener('click', () => startPlayer(current, true));
         }
+
+        /* "Play Scorcher here" opens this deck and starts the player, including on a phone
+           where the deck sits below the track list. Nothing loads before that click. */
+        document.addEventListener('erosyn-play', (event) => {
+          const button = buttons.find((item) => trackSlug(item) === event.detail);
+          if (!button) {
+            return;
+          }
+          load(button, { scroll: false });
+          startPlayer(button, false);
+          const frame = player.querySelector('iframe') || deck;
+          frame.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        });
 
         /* Returning visitor: preselect their last track (never autoplay: SoundCloud loads only on Play). */
         const saved = buttons.find((item) => trackSlug(item) === previousVisit.track);
@@ -4793,7 +4842,7 @@
 
       /* ---------- Anticipation: suggest the next step, offer to resume the last view ---------- */
       const NEXT_STEPS = {
-        home: { href: '#music', text: 'Pick a track' },
+        home: { href: '#music', text: 'Music' },
         music: { href: '#contact', text: 'Book Erosyn', reason: 'booking' },
         visuals: { href: '#press', text: 'Press kit' },
         about: { href: '#music', text: 'Listen' },
@@ -5588,12 +5637,12 @@
         <p class="browser__head"><span>Browser</span><span>07 views</span></p>
         <ul class="browser__list">
           <li><a class="browser__link" href="#home" data-view-link><span class="browser__idx">01</span><svg class="browser__icon" aria-hidden="true" focusable="false"><use href="#i-arrange"/></svg><span class="browser__text"><span class="browser__label">Home</span><span class="browser__hint">Start here</span></span></a></li>
-          <li><a class="browser__link" href="#music" data-view-link><span class="browser__idx">02</span><svg class="browser__icon" aria-hidden="true" focusable="false"><use href="#i-clips"/></svg><span class="browser__text"><span class="browser__label">Music</span><span class="browser__hint">Tracks &amp; mixes</span></span></a></li>
-          <li><a class="browser__link" href="#visuals" data-view-link><span class="browser__idx">03</span><svg class="browser__icon" aria-hidden="true" focusable="false"><use href="#i-pool"/></svg><span class="browser__text"><span class="browser__label">Visuals</span><span class="browser__hint">Artwork</span></span></a></li>
+          <li><a class="browser__link" href="#music" data-view-link><span class="browser__idx">02</span><svg class="browser__icon" aria-hidden="true" focusable="false"><use href="#i-clips"/></svg><span class="browser__text"><span class="browser__label">Music</span><span class="browser__hint">Tracks, flips &amp; sets</span></span></a></li>
+          <li><a class="browser__link" href="#visuals" data-view-link><span class="browser__idx">03</span><svg class="browser__icon" aria-hidden="true" focusable="false"><use href="#i-pool"/></svg><span class="browser__text"><span class="browser__label">Visuals</span><span class="browser__hint">Covers &amp; art</span></span></a></li>
           <li><a class="browser__link" href="#about" data-view-link><span class="browser__idx">04</span><svg class="browser__icon" aria-hidden="true" focusable="false"><use href="#i-device"/></svg><span class="browser__text"><span class="browser__label">About</span><span class="browser__hint">Connor</span></span></a></li>
-          <li><a class="browser__link" href="#shows" data-view-link><span class="browser__idx">05</span><svg class="browser__icon" aria-hidden="true" focusable="false"><use href="#i-locator"/></svg><span class="browser__text"><span class="browser__label">Shows</span><span class="browser__hint">Dates</span></span></a></li>
+          <li><a class="browser__link" href="#shows" data-view-link><span class="browser__idx">05</span><svg class="browser__icon" aria-hidden="true" focusable="false"><use href="#i-locator"/></svg><span class="browser__text"><span class="browser__label">Shows</span><span class="browser__hint">Where I've played</span></span></a></li>
           <li><a class="browser__link" href="#press" data-view-link><span class="browser__idx">06</span><svg class="browser__icon" aria-hidden="true" focusable="false"><use href="#i-log"/></svg><span class="browser__text"><span class="browser__label">Press</span><span class="browser__hint">Bio &amp; downloads</span></span></a></li>
-          <li><a class="browser__link" href="#contact" data-view-link><span class="browser__idx">07</span><svg class="browser__icon" aria-hidden="true" focusable="false"><use href="#i-rec"/></svg><span class="browser__text"><span class="browser__label">Contact</span><span class="browser__hint">Inquiries</span></span></a></li>
+          <li><a class="browser__link" href="#contact" data-view-link><span class="browser__idx">07</span><svg class="browser__icon" aria-hidden="true" focusable="false"><use href="#i-rec"/></svg><span class="browser__text"><span class="browser__label">Contact</span><span class="browser__hint">Say hi</span></span></a></li>
         </ul>
         <div class="browser__foot">
           <!-- SOURCE: Erosyn press one-sheet v01 (transition line) -->
@@ -5647,12 +5696,12 @@
               </h1>
 
               <!-- Launch and artist sources: docs/LAUNCH.md -->
-              <p class="hero__headline">Scorcher is out now.</p>
-              <p class="hero__lede">Finding beauty in the dark. Scorcher is out now. Pick your player and turn it up.</p>
+              <p class="hero__headline">Scorcher is out.</p>
+              <p class="hero__lede">That's hot... Pick your player and turn it up.</p>
 
               <div class="hero__actions">
-                <a class="btn btn--primary btn--lg" href="#music"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Listen to Scorcher</a>
-                <a class="btn btn--ghost btn--lg" href="#contact" data-reason="booking">Booking / Contact</a>
+                <a class="btn btn--primary btn--lg" href="#music" data-play-track="scorcher"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Play Scorcher here</a>
+                <a class="btn btn--ghost btn--lg" href="#contact" data-reason="booking">Booking &amp; contact</a>
               </div>
 
               <nav class="launch-platforms" aria-label="Listen to Scorcher">
@@ -5669,8 +5718,9 @@
 
               <dl class="hero__facts">
                 <div><dt>Base</dt><dd>Miami, FL</dd></div>
-                <div><dt>Format</dt><dd>Producer / DJ</dd></div>
-                <div><dt>Release</dt><dd>Scorcher · Out now</dd></div>
+                <div><dt>Plays</dt><dd>Bass music, flips &amp; DJ sets</dd></div>
+                <div><dt>Latest</dt><dd>Scorcher, out now</dd></div>
+                <div><dt>Previously</dt><dd>SAP</dd></div>
               </dl>
             </div>
 
@@ -5682,13 +5732,13 @@
                   <span class="ruler"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span></span>
                 </div>
                 <div class="arrange__lanes">
-                  <div class="lane"><span class="lane__head"><b>01</b><span class="lane__name">Exp. bass</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip" style="--x:0;--w:4">bass_intro</span><span class="clip clip--blood" style="--x:6;--w:5">bass_tear</span><span class="clip" style="--x:13;--w:3">sub</span></span></div>
-                  <div class="lane"><span class="lane__head"><b>02</b><span class="lane__name">Dubstep</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip clip--bone" style="--x:2;--w:3">half_140</span><span class="clip" style="--x:8;--w:4">wobble_b</span><span class="clip clip--blood" style="--x:13;--w:2"></span></span></div>
-                  <div class="lane"><span class="lane__head"><b>03</b><span class="lane__name">Grime</span><span class="lane__ms"><i>M</i><i class="on">S</i></span></span><span class="lane__track"><span class="clip clip--blood" style="--x:0;--w:2"></span><span class="clip clip--sel" style="--x:3;--w:5">grime_prs</span><span class="clip" style="--x:10;--w:4">eski_stab</span></span></div>
-                  <div class="lane"><span class="lane__head"><b>04</b><span class="lane__name">DnB</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip" style="--x:4;--w:4">roll_174</span><span class="clip clip--bone" style="--x:9;--w:6">amen_cut</span></span></div>
-                  <div class="lane"><span class="lane__head"><b>05</b><span class="lane__name">Psytrance</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip clip--blood" style="--x:1;--w:6">psy_tension</span><span class="clip" style="--x:11;--w:3">acid_line</span></span></div>
-                  <div class="lane"><span class="lane__head"><b>06</b><span class="lane__name">Electro</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip clip--mute" style="--x:0;--w:3">muted</span><span class="clip" style="--x:5;--w:3">electro_stab</span><span class="clip clip--blood" style="--x:12;--w:4">808_rev</span></span></div>
-                  <div class="lane"><span class="lane__head"><b>07</b><span class="lane__name">Hardstyle</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip clip--bone" style="--x:7;--w:2">kick_hs</span><span class="clip" style="--x:10;--w:5">reverse_bass</span></span></div>
+                  <div class="lane"><span class="lane__head"><b>01</b><span class="lane__name">Dubstep</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip" style="--x:0;--w:4">bass_intro</span><span class="clip clip--blood" style="--x:6;--w:5">bass_tear</span><span class="clip" style="--x:13;--w:3">sub</span></span></div>
+                  <div class="lane"><span class="lane__head"><b>02</b><span class="lane__name">Grime</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip clip--bone" style="--x:2;--w:3">half_140</span><span class="clip" style="--x:8;--w:4">wobble_b</span><span class="clip clip--blood" style="--x:13;--w:2"></span></span></div>
+                  <div class="lane"><span class="lane__head"><b>03</b><span class="lane__name">DnB</span><span class="lane__ms"><i>M</i><i class="on">S</i></span></span><span class="lane__track"><span class="clip clip--blood" style="--x:0;--w:2"></span><span class="clip clip--sel" style="--x:3;--w:5">grime_prs</span><span class="clip" style="--x:10;--w:4">eski_stab</span></span></div>
+                  <div class="lane"><span class="lane__head"><b>04</b><span class="lane__name">Melodic bass</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip" style="--x:4;--w:4">roll_174</span><span class="clip clip--bone" style="--x:9;--w:6">amen_cut</span></span></div>
+                  <div class="lane"><span class="lane__head"><b>05</b><span class="lane__name">Psychedelic</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip clip--blood" style="--x:1;--w:6">psy_tension</span><span class="clip" style="--x:11;--w:3">acid_line</span></span></div>
+                  <div class="lane"><span class="lane__head"><b>06</b><span class="lane__name">Trap</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip clip--mute" style="--x:0;--w:3">muted</span><span class="clip" style="--x:5;--w:3">electro_stab</span><span class="clip clip--blood" style="--x:12;--w:4">808_rev</span></span></div>
+                  <div class="lane"><span class="lane__head"><b>07</b><span class="lane__name">Flips</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip clip--bone" style="--x:7;--w:2">kick_hs</span><span class="clip" style="--x:10;--w:5">reverse_bass</span></span></div>
                   <div class="lane"><span class="lane__head"><b>08</b><span class="lane__name">Rave</span><span class="lane__ms"><i>M</i><i>S</i></span></span><span class="lane__track"><span class="clip" style="--x:0;--w:3">hoover</span><span class="clip clip--blood" style="--x:8;--w:2"></span><span class="clip clip--bone" style="--x:12;--w:4">piano_stab</span></span></div>
                 </div>
                 <div class="arrange__overlay">
@@ -5706,22 +5756,22 @@
         <section class="view" id="music" aria-labelledby="music-title">
           <header class="view__head">
             <div>
-              <p class="view__idx">02 / Tracks &amp; mixes</p>
+              <p class="view__idx">02 / Tracks, flips &amp; sets</p>
               <h1 class="view__title" id="music-title" tabindex="-1" data-view-heading>Music</h1>
             </div>
-            <p class="view__desc">Scorcher is out now on <a href="https://open.spotify.com/track/6bCqCFf0fjrOiBsiZHSq1j" target="_blank" rel="noopener">Spotify</a>, <a href="https://music.apple.com/us/album/scorcher/6821793136?i=6821793137" target="_blank" rel="noopener">Apple Music</a> and SoundCloud. Explore the catalog below or try the <a href="drum-machine.html">rhythm machine</a>.</p>
+            <p class="view__desc">Scorcher is out on <a href="https://open.spotify.com/track/6bCqCFf0fjrOiBsiZHSq1j" target="_blank" rel="noopener">Spotify<span class="visually-hidden"> (opens in a new tab)</span></a>, <a href="https://music.apple.com/us/album/scorcher/6821793136?i=6821793137" target="_blank" rel="noopener">Apple Music<span class="visually-hidden"> (opens in a new tab)</span></a> and <a href="https://soundcloud.com/erosynmusic/scorcher" target="_blank" rel="noopener">SoundCloud<span class="visually-hidden"> (opens in a new tab)</span></a>. Everything else lives on <a href="https://soundcloud.com/erosynmusic" target="_blank" rel="noopener">SoundCloud<span class="visually-hidden"> (opens in a new tab)</span></a>, a lot of it as free downloads. Or go make a beat on the <a href="drum-machine.html">rhythm machine</a>.</p>
           </header>
 
           <!-- Scorcher verified against SoundCloud on 2026-11-05; existing catalog retained. Scorcher is also verified on Spotify and Apple Music; see docs/LAUNCH.md. -->
           <div class="music view__body">
             <div class="panel clips">
-              <div class="panel__bar"><span><b>Tracks &amp; mixes</b></span><span>11 tracks</span></div>
+              <div class="panel__bar"><span><b>Tracks, flips &amp; sets</b></span><span>11 tracks</span></div>
               <h2 class="visually-hidden">Releases</h2>
               <ol class="tracks">
                 <li class="track">
                   <button class="track__select" type="button" aria-pressed="true" data-track
                     data-index="01" data-title="Scorcher" data-type="Single" data-date="5 Nov 2026" data-runtime="3:30"
-                    data-desc="The new Erosyn single. Out now on Spotify, Apple Music and SoundCloud."
+                    data-desc="That's hot... Out now on Spotify, Apple Music and SoundCloud."
                     data-art="erosyn/web/releases/scorcher.jpg" data-art-alt="Scorcher single cover" data-href="https://soundcloud.com/erosynmusic/scorcher">
                     <span class="track__num">01</span>
                     <span class="track__thumb art art--cover" data-fallback>
@@ -5730,7 +5780,7 @@
                     <span class="track__main">
                       <span class="track__title">Scorcher</span>
                       <span class="track__meta">Single · 5 Nov 2026 · 3:30</span>
-                      <span class="track__desc">The new Erosyn single. Out now.</span>
+                      <span class="track__desc">That's hot...</span>
                       <span class="track__len" style="--len:0.058" aria-hidden="true"></span>
                     </span>
                   </button>
@@ -5743,7 +5793,7 @@
                     data-type="Demo set"
                     data-date="Sep 2026"
                     data-runtime="59:21"
-                    data-desc="A solid hour of opening, vibe setting, and energy building."
+                    data-desc="A solid hour of opening, vibe setting and energy building!"
                     data-art="erosyn/web/erosyn-cover-mix-synth-800.jpg"
                     data-art-alt="Cover art for TO THE FUTURE"
                     data-href="https://soundcloud.com/erosynmusic/to-the-future-demo-set">
@@ -5754,7 +5804,7 @@
                     <span class="track__main">
                       <span class="track__title">TO THE FUTURE</span>
                       <span class="track__meta">Demo set · Sep 2026 · 59:21</span>
-                      <span class="track__desc">A solid hour of opening, vibe setting, and energy building.</span>
+                      <span class="track__desc">A solid hour of opening, vibe setting and energy building!</span>
                       <span class="track__len" style="--len:0.977" aria-hidden="true"></span>
                     </span>
                   </button>
@@ -5791,7 +5841,7 @@
                     data-type="Single"
                     data-date="Mar 2026"
                     data-runtime="3:02"
-                    data-desc="Big alien-booty bass."
+                    data-desc="Big alien-booty bass!"
                     data-art="erosyn/web/releases/back-it-up-free-download.jpg"
                     data-art-alt="Cover art for Back It Up"
                     data-href="https://soundcloud.com/erosynmusic/back-it-up-free-download">
@@ -5802,7 +5852,7 @@
                     <span class="track__main">
                       <span class="track__title">Back It Up</span>
                       <span class="track__meta">Single · Mar 2026 · 3:02 <span class="chip track__free">Free DL</span></span>
-                      <span class="track__desc">Big alien-booty bass.</span>
+                      <span class="track__desc">Big alien-booty bass!</span>
                       <span class="track__len" style="--len:0.05" aria-hidden="true"></span>
                     </span>
                   </button>
@@ -5815,7 +5865,7 @@
                     data-type="Flip"
                     data-date="Jan 2026"
                     data-runtime="3:41"
-                    data-desc="Erosyn flip of YNG Martyr’s “LV Steppers.”"
+                    data-desc="My flip of YNG Martyr’s “LV Steppers.” Turn it up at the red light."
                     data-art="erosyn/web/releases/yng-martyr-lv-steppers-sap-flip-free-download.jpg"
                     data-art-alt="Cover art for YNG Martyr — LV Steppers (Erosyn Flip)"
                     data-href="https://soundcloud.com/erosynmusic/yng-martyr-lv-steppers-sap-flip-free-download">
@@ -5826,7 +5876,7 @@
                     <span class="track__main">
                       <span class="track__title">YNG Martyr — LV Steppers (Erosyn Flip)</span>
                       <span class="track__meta">Flip · Jan 2026 · 3:41 <span class="chip track__free">Free DL</span></span>
-                      <span class="track__desc">Erosyn flip of YNG Martyr’s “LV Steppers.”</span>
+                      <span class="track__desc">My flip of YNG Martyr’s “LV Steppers.” Turn it up at the red light.</span>
                       <span class="track__len" style="--len:0.061" aria-hidden="true"></span>
                     </span>
                   </button>
@@ -5839,7 +5889,7 @@
                     data-type="Live set"
                     data-date="Jan 2026"
                     data-runtime="44:43"
-                    data-desc="Live from AfterJinx in Philadelphia, hauled up from Miami into the cold."
+                    data-desc="My set from AfterJinx in Philly. Hauled it up from Miami into the cold (winter people are psychopaths), so I had to bring some heat."
                     data-art="erosyn/web/releases/sap-afterjinx-set-12292025.jpg"
                     data-art-alt="Cover art for AfterJinx Set (12/29/2025)"
                     data-href="https://soundcloud.com/erosynmusic/sap-afterjinx-set-12292025">
@@ -5850,7 +5900,7 @@
                     <span class="track__main">
                       <span class="track__title">AfterJinx Set (12/29/2025)</span>
                       <span class="track__meta">Live set · Jan 2026 · 44:43</span>
-                      <span class="track__desc">Live from AfterJinx in Philadelphia, hauled up from Miami into the cold.</span>
+                      <span class="track__desc">My set from AfterJinx in Philly. Hauled it up from Miami into the cold (winter people are psychopaths), so I had to bring some heat.</span>
                       <span class="track__len" style="--len:0.736" aria-hidden="true"></span>
                     </span>
                   </button>
@@ -5887,7 +5937,7 @@
                     data-type="Flip"
                     data-date="Nov 2025"
                     data-runtime="3:29"
-                    data-desc="An oldie, rereleased: a flip nobody had done before."
+                    data-desc="An oldie I rereleased. Never heard this one get flipped before, so I made a bop of it. Not really where my sound is going, but I still have a soft spot for it."
                     data-art="erosyn/web/releases/a-fairly-odd-flip-free-download.jpg"
                     data-art-alt="Cover art for A Fairly Odd Flip"
                     data-href="https://soundcloud.com/erosynmusic/a-fairly-odd-flip-free-download">
@@ -5898,7 +5948,7 @@
                     <span class="track__main">
                       <span class="track__title">A Fairly Odd Flip</span>
                       <span class="track__meta">Flip · Nov 2025 · 3:29 <span class="chip track__free">Free DL</span></span>
-                      <span class="track__desc">An oldie, rereleased: a flip nobody had done before.</span>
+                      <span class="track__desc">An oldie I rereleased. Never heard this one get flipped before, so I made a bop of it. Not really where my sound is going, but I still have a soft spot for it.</span>
                       <span class="track__len" style="--len:0.057" aria-hidden="true"></span>
                     </span>
                   </button>
@@ -5935,7 +5985,7 @@
                     data-type="Live set"
                     data-date="Sep 2025"
                     data-runtime="1:00:43"
-                    data-desc="Opening set for American Grime, July 2025."
+                    data-desc="My opening set for American Grime in July 2025. Took me forever to get it uploaded, but here it is. Full setlist on SoundCloud."
                     data-art="erosyn/web/erosyn-cover-ep-warehouse-800.jpg"
                     data-art-alt="Cover art for American Grime @ Lost City Brewery (7/11/2025)"
                     data-href="https://soundcloud.com/erosynmusic/sap-ag-set-7112025">
@@ -5946,7 +5996,7 @@
                     <span class="track__main">
                       <span class="track__title">American Grime @ Lost City Brewery (7/11/2025)</span>
                       <span class="track__meta">Live set · Sep 2025 · 1:00:43</span>
-                      <span class="track__desc">Opening set for American Grime, July 2025.</span>
+                      <span class="track__desc">My opening set for American Grime in July 2025. Took me forever to get it uploaded, but here it is. Full setlist on SoundCloud.</span>
                       <span class="track__len" style="--len:1.0" aria-hidden="true"></span>
                     </span>
                   </button>
@@ -5959,7 +6009,7 @@
                     data-type="Mix"
                     data-date="May 2025"
                     data-runtime="58:25"
-                    data-desc="The mix that feels most authentically “me.”"
+                    data-desc="Of all my mixes, this one feels the most authentically “me”: chill melodic bass, uplifting psychedelic stuff, and deep, spacey, dark tunes. SAP the Musical :)"
                     data-art="erosyn/web/releases/eroverse-mix.jpg"
                     data-art-alt="Cover art for Welcome to the Eroverse"
                     data-href="https://soundcloud.com/erosynmusic/eroverse-mix">
@@ -5970,7 +6020,7 @@
                     <span class="track__main">
                       <span class="track__title">Welcome to the Eroverse</span>
                       <span class="track__meta">Mix · May 2025 · 58:25</span>
-                      <span class="track__desc">The mix that feels most authentically “me.”</span>
+                      <span class="track__desc">Of all my mixes, this one feels the most authentically “me”: chill melodic bass, uplifting psychedelic stuff, and deep, spacey, dark tunes. SAP the Musical :)</span>
                       <span class="track__len" style="--len:0.962" aria-hidden="true"></span>
                     </span>
                   </button>
@@ -5979,7 +6029,7 @@
               </ol>
 
               <div class="clips__foot">
-                <p class="clips__note">Every upload streams free on SoundCloud.</p>
+                <p class="clips__note">Everything streams free on SoundCloud, and most of the flips are free downloads.</p>
                 <a class="btn btn--ghost btn--sm" href="https://soundcloud.com/erosynmusic" target="_blank" rel="noopener">
                   Follow on SoundCloud
                   <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>
@@ -5999,7 +6049,7 @@
                 <div class="deck__info">
                   <p class="deck__index mono" id="deck-index">Track 01 / 11</p>
                   <h2 class="deck__title" id="deck-title">Scorcher</h2>
-                  <p class="deck__desc" id="deck-desc">The new Erosyn single. Out now on Spotify, Apple Music and SoundCloud.</p>
+                  <p class="deck__desc" id="deck-desc">That's hot... Out now on Spotify, Apple Music and SoundCloud.</p>
                   <dl class="deck__meta">
                     <div><dt>Type</dt><dd id="deck-type">Single</dd></div>
                     <div><dt>Released</dt><dd id="deck-date">5 Nov 2026</dd></div>
@@ -6043,152 +6093,251 @@
         <section class="view" id="visuals" aria-labelledby="visuals-title">
           <header class="view__head">
             <div>
-              <p class="view__idx">03 / Artwork</p>
+              <p class="view__idx">03 / Covers &amp; art</p>
               <h1 class="view__title" id="visuals-title" tabindex="-1" data-view-heading>Visuals</h1>
             </div>
-            <p class="view__desc">Artwork, press photos and stage-screen files. Open an image to see it full size.</p>
+            <p class="view__desc">Every cover so far, from SAP-era flips to Scorcher. Tap one to see it big.</p>
           </header>
 
           <ul class="pool view__body">
-            <li class="pad p-a">
-              <!-- BRAND ASSET: live visuals — warehouse redline VJ loop still -->
+            <li class="pad">
               <button class="pad__btn" type="button"
-                data-modal-src="erosyn/web/erosyn-vj-still-warehouse-redline-1600.jpg"
-                data-modal-full="erosyn/05-live-visuals/stage-screens/erosyn-vj-loop-still-warehouse-redline-1920x1080-v01.png"
+                data-modal-src="erosyn/web/releases/scorcher.jpg"
+                data-modal-full="erosyn/web/releases/scorcher.jpg"
                 data-modal-idx="V/01"
-                data-modal-title="Warehouse redline — VJ loop still"
-                data-modal-meta="Live visuals · Stage screen · 1920 × 1080"
-                data-modal-alt="Erosyn warehouse redline VJ loop still"
-                data-modal-desc="Stage-screen still from the warehouse redline loop, sized for club projection and LED walls.">
-                <span class="pad__frame art art--redline" data-fallback>
-                  <img src="erosyn/web/erosyn-vj-still-warehouse-redline-1600.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
-                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">erosyn-vj-loop-still-warehouse-redline-1920x1080-v01.png</span></span>
+                data-modal-title="Scorcher · 2026"
+                data-modal-meta="Cover · 2026"
+                data-modal-alt="Cover art for Scorcher"
+                data-modal-desc="That's hot...">
+                <span class="pad__frame art art--cover" data-fallback>
+                  <img src="erosyn/web/releases/scorcher.jpg" alt="" width="500" height="500" loading="lazy" decoding="async">
+                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">scorcher.jpg</span></span>
                 </span>
                 <span class="pad__idx" aria-hidden="true">V/01</span>
                 <span class="pad__open" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-expand"/></svg></span>
                 <span class="pad__meta">
-                  <span class="pad__title">Warehouse redline</span>
-                  <span class="pad__sub">VJ loop still · 1920 × 1080</span>
+                  <span class="pad__title">Scorcher</span>
+                  <span class="pad__sub">2026</span>
                 </span>
                 <span class="visually-hidden">— view larger</span>
               </button>
             </li>
-
-            <li class="pad p-b">
-              <!-- BRAND ASSET: live/event — 11x17 flyer template -->
+            <li class="pad">
               <button class="pad__btn" type="button"
-                data-modal-src="erosyn/web/erosyn-flyer-template-1100.jpg"
-                data-modal-full="erosyn/05-live-visuals/flyers/erosyn-flyer-template-11x17-v01.png"
+                data-modal-src="erosyn/web/erosyn-cover-mix-synth-800.jpg"
+                data-modal-full="erosyn/04-release-art/templates/erosyn-mix-cover-template-synth-logo-3000-v01.png"
                 data-modal-idx="V/02"
-                data-modal-title="Flyer template — 11 × 17"
-                data-modal-meta="Live / event · Print flyer · 2200 × 3400"
-                data-modal-alt="Erosyn 11 by 17 flyer template"
-                data-modal-desc="Print and social flyer layout for club nights and DJ bills. Date, venue, and lineup drop into the frame.">
-                <span class="pad__frame art art--flyer" data-fallback>
-                  <img src="erosyn/web/erosyn-flyer-template-1100.jpg" alt="" width="1100" height="1700" loading="lazy" decoding="async">
-                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">erosyn-flyer-template-11x17-v01.png</span></span>
+                data-modal-title="TO THE FUTURE · 2026"
+                data-modal-meta="Cover · 2026"
+                data-modal-alt="Cover art for TO THE FUTURE"
+                data-modal-desc="A solid hour of opening, vibe setting and energy building!">
+                <span class="pad__frame art art--cover" data-fallback>
+                  <img src="erosyn/web/erosyn-cover-mix-synth-800.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
+                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">erosyn-cover-mix-synth-800.jpg</span></span>
                 </span>
                 <span class="pad__idx" aria-hidden="true">V/02</span>
                 <span class="pad__open" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-expand"/></svg></span>
                 <span class="pad__meta">
-                  <span class="pad__title">Flyer system</span>
-                  <span class="pad__sub">11 × 17 template</span>
+                  <span class="pad__title">TO THE FUTURE</span>
+                  <span class="pad__sub">2026</span>
                 </span>
                 <span class="visually-hidden">— view larger</span>
               </button>
             </li>
-
-            <li class="pad p-c">
-              <!-- BRAND ASSET: live visuals — stage-screen logo -->
+            <li class="pad">
               <button class="pad__btn" type="button"
-                data-modal-src="erosyn/web/erosyn-stage-screen-logo-1600.jpg"
-                data-modal-full="erosyn/05-live-visuals/stage-screens/erosyn-stage-screen-logo-1920x1080-v01.png"
+                data-modal-src="erosyn/web/releases/asper-vibe-check-flip.jpg"
+                data-modal-full="erosyn/web/releases/asper-vibe-check-flip.jpg"
                 data-modal-idx="V/03"
-                data-modal-title="Stage screen — logo lock"
-                data-modal-meta="Live visuals · Stage screen · 1920 × 1080"
-                data-modal-alt="Erosyn logo stage screen"
-                data-modal-desc="Logo lock for stage screens between sets and on DJ intros.">
-                <span class="pad__frame art art--logo" data-fallback>
-                  <img src="erosyn/web/erosyn-stage-screen-logo-1600.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
-                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">erosyn-stage-screen-logo-1920x1080-v01.png</span></span>
+                data-modal-title="Asper — Vibe Check (Erosyn Flip) · 2026"
+                data-modal-meta="Cover · 2026"
+                data-modal-alt="Cover art for Asper — Vibe Check (Erosyn Flip)"
+                data-modal-desc="Don’t kill my vibe.">
+                <span class="pad__frame art art--cover" data-fallback>
+                  <img src="erosyn/web/releases/asper-vibe-check-flip.jpg" alt="" width="500" height="500" loading="lazy" decoding="async">
+                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">asper-vibe-check-flip.jpg</span></span>
                 </span>
                 <span class="pad__idx" aria-hidden="true">V/03</span>
                 <span class="pad__open" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-expand"/></svg></span>
                 <span class="pad__meta">
-                  <span class="pad__title">Stage screen</span>
-                  <span class="pad__sub">Logo lock · 1920 × 1080</span>
+                  <span class="pad__title">Asper — Vibe Check (Erosyn Flip)</span>
+                  <span class="pad__sub">2026</span>
                 </span>
                 <span class="visually-hidden">— view larger</span>
               </button>
             </li>
-
-            <li class="pad p-d">
-              <!-- BRAND ASSET: press photo, square red-rim crop -->
+            <li class="pad">
               <button class="pad__btn" type="button"
-                data-modal-src="erosyn/web/erosyn-press-photo-square-1000.jpg"
-                data-modal-full="erosyn/02-press-kit/photos/erosyn-press-photo-headshot-bw-redrim-square-v01.jpg"
+                data-modal-src="erosyn/web/releases/back-it-up-free-download.jpg"
+                data-modal-full="erosyn/web/releases/back-it-up-free-download.jpg"
                 data-modal-idx="V/04"
-                data-modal-title="Press crop — red rim"
-                data-modal-meta="Press kit · Headshot · 1600 × 1600"
-                data-modal-alt="Erosyn black-and-white press headshot with red rim light, square crop"
-                data-modal-desc="Black-and-white press headshot with red rim light. Square crop for profiles, listings, and promo posts.">
-                <span class="pad__frame art art--press" data-fallback>
-                  <img src="erosyn/web/erosyn-press-photo-square-1000.jpg" alt="" width="1000" height="1000" loading="lazy" decoding="async">
-                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">erosyn-press-photo-headshot-bw-redrim-square-v01.jpg</span></span>
+                data-modal-title="Back It Up · 2026"
+                data-modal-meta="Cover · 2026"
+                data-modal-alt="Cover art for Back It Up"
+                data-modal-desc="Big alien-booty bass!">
+                <span class="pad__frame art art--cover" data-fallback>
+                  <img src="erosyn/web/releases/back-it-up-free-download.jpg" alt="" width="500" height="500" loading="lazy" decoding="async">
+                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">back-it-up-free-download.jpg</span></span>
                 </span>
                 <span class="pad__idx" aria-hidden="true">V/04</span>
                 <span class="pad__open" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-expand"/></svg></span>
                 <span class="pad__meta">
-                  <span class="pad__title">Press crop</span>
-                  <span class="pad__sub">B/W · Red rim</span>
+                  <span class="pad__title">Back It Up</span>
+                  <span class="pad__sub">2026</span>
                 </span>
                 <span class="visually-hidden">— view larger</span>
               </button>
             </li>
-
-            <li class="pad p-e">
-              <!-- BRAND ASSET: release art template — synth mix cover -->
+            <li class="pad">
               <button class="pad__btn" type="button"
-                data-modal-src="erosyn/web/erosyn-cover-mix-synth-1600.jpg"
-                data-modal-full="erosyn/04-release-art/templates/erosyn-mix-cover-template-synth-logo-3000-v01.png"
+                data-modal-src="erosyn/web/releases/yng-martyr-lv-steppers-sap-flip-free-download.jpg"
+                data-modal-full="erosyn/web/releases/yng-martyr-lv-steppers-sap-flip-free-download.jpg"
                 data-modal-idx="V/05"
-                data-modal-title="Mix cover — synth static"
-                data-modal-meta="Release art · Cover template · 3000 × 3000"
-                data-modal-alt="Erosyn mix cover template with synth imagery and logo"
-                data-modal-desc="Square cover template for mixes: synth imagery under the Erosyn logo lockup.">
+                data-modal-title="YNG Martyr — LV Steppers (Erosyn Flip) · 2026"
+                data-modal-meta="Cover · 2026"
+                data-modal-alt="Cover art for YNG Martyr — LV Steppers (Erosyn Flip)"
+                data-modal-desc="My flip of YNG Martyr’s “LV Steppers.”">
                 <span class="pad__frame art art--cover" data-fallback>
-                  <img src="erosyn/web/erosyn-cover-mix-synth-800.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
-                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">erosyn-mix-cover-template-synth-logo-3000-v01.png</span></span>
+                  <img src="erosyn/web/releases/yng-martyr-lv-steppers-sap-flip-free-download.jpg" alt="" width="500" height="500" loading="lazy" decoding="async">
+                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">yng-martyr-lv-steppers-sap-flip-free-download.jpg</span></span>
                 </span>
                 <span class="pad__idx" aria-hidden="true">V/05</span>
                 <span class="pad__open" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-expand"/></svg></span>
                 <span class="pad__meta">
-                  <span class="pad__title">Mix cover</span>
-                  <span class="pad__sub">Synth · 3000²</span>
+                  <span class="pad__title">YNG Martyr — LV Steppers (Erosyn Flip)</span>
+                  <span class="pad__sub">2026</span>
                 </span>
                 <span class="visually-hidden">— view larger</span>
               </button>
             </li>
-
-            <li class="pad p-f">
-              <!-- BRAND ASSET: wide waveform banner -->
+            <li class="pad">
               <button class="pad__btn" type="button"
-                data-modal-src="erosyn/web/erosyn-banner-wide-waveform-1600.jpg"
-                data-modal-full="erosyn/03-social/banners/erosyn-banner-wide-waveform-2480x520-v01.png"
+                data-modal-src="erosyn/web/releases/sap-afterjinx-set-12292025.jpg"
+                data-modal-full="erosyn/web/releases/sap-afterjinx-set-12292025.jpg"
                 data-modal-idx="V/06"
-                data-modal-title="Waveform tear — wide banner"
-                data-modal-meta="Social · Header banner · 2480 × 520"
-                data-modal-alt="Erosyn wide waveform banner"
-                data-modal-desc="Wide waveform banner for profile headers and page covers.">
-                <span class="pad__frame art art--wave" data-fallback>
-                  <svg class="wave-svg" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg>
-                  <img src="erosyn/web/erosyn-banner-wide-waveform-1600.jpg" alt="" width="1600" height="335" loading="lazy" decoding="async">
+                data-modal-title="AfterJinx Set · 2025"
+                data-modal-meta="Cover · 2025"
+                data-modal-alt="Cover art for AfterJinx Set"
+                data-modal-desc="My set from AfterJinx in Philly.">
+                <span class="pad__frame art art--cover" data-fallback>
+                  <img src="erosyn/web/releases/sap-afterjinx-set-12292025.jpg" alt="" width="500" height="500" loading="lazy" decoding="async">
+                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">sap-afterjinx-set-12292025.jpg</span></span>
                 </span>
                 <span class="pad__idx" aria-hidden="true">V/06</span>
                 <span class="pad__open" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-expand"/></svg></span>
                 <span class="pad__meta">
-                  <span class="pad__title">Waveform tear</span>
-                  <span class="pad__sub">Wide banner · 2480 × 520</span>
+                  <span class="pad__title">AfterJinx Set</span>
+                  <span class="pad__sub">2025</span>
+                </span>
+                <span class="visually-hidden">— view larger</span>
+              </button>
+            </li>
+            <li class="pad">
+              <button class="pad__btn" type="button"
+                data-modal-src="erosyn/web/releases/drop.jpg"
+                data-modal-full="erosyn/web/releases/drop.jpg"
+                data-modal-idx="V/07"
+                data-modal-title="Drop · 2025"
+                data-modal-meta="Cover · 2025"
+                data-modal-alt="Cover art for Drop"
+                data-modal-desc="I wanna see you drop.">
+                <span class="pad__frame art art--cover" data-fallback>
+                  <img src="erosyn/web/releases/drop.jpg" alt="" width="500" height="500" loading="lazy" decoding="async">
+                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">drop.jpg</span></span>
+                </span>
+                <span class="pad__idx" aria-hidden="true">V/07</span>
+                <span class="pad__open" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-expand"/></svg></span>
+                <span class="pad__meta">
+                  <span class="pad__title">Drop</span>
+                  <span class="pad__sub">2025</span>
+                </span>
+                <span class="visually-hidden">— view larger</span>
+              </button>
+            </li>
+            <li class="pad">
+              <button class="pad__btn" type="button"
+                data-modal-src="erosyn/web/releases/a-fairly-odd-flip-free-download.jpg"
+                data-modal-full="erosyn/web/releases/a-fairly-odd-flip-free-download.jpg"
+                data-modal-idx="V/08"
+                data-modal-title="A Fairly Odd Flip · 2025"
+                data-modal-meta="Cover · 2025"
+                data-modal-alt="Cover art for A Fairly Odd Flip"
+                data-modal-desc="An oldie I still have a soft spot for.">
+                <span class="pad__frame art art--cover" data-fallback>
+                  <img src="erosyn/web/releases/a-fairly-odd-flip-free-download.jpg" alt="" width="500" height="500" loading="lazy" decoding="async">
+                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">a-fairly-odd-flip-free-download.jpg</span></span>
+                </span>
+                <span class="pad__idx" aria-hidden="true">V/08</span>
+                <span class="pad__open" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-expand"/></svg></span>
+                <span class="pad__meta">
+                  <span class="pad__title">A Fairly Odd Flip</span>
+                  <span class="pad__sub">2025</span>
+                </span>
+                <span class="visually-hidden">— view larger</span>
+              </button>
+            </li>
+            <li class="pad">
+              <button class="pad__btn" type="button"
+                data-modal-src="erosyn/web/releases/dance.jpg"
+                data-modal-full="erosyn/web/releases/dance.jpg"
+                data-modal-idx="V/09"
+                data-modal-title="Dance · 2025"
+                data-modal-meta="Cover · 2025"
+                data-modal-alt="Cover art for Dance"
+                data-modal-desc="What would high-energy dubstep sound like with a techno aesthetic?">
+                <span class="pad__frame art art--cover" data-fallback>
+                  <img src="erosyn/web/releases/dance.jpg" alt="" width="500" height="500" loading="lazy" decoding="async">
+                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">dance.jpg</span></span>
+                </span>
+                <span class="pad__idx" aria-hidden="true">V/09</span>
+                <span class="pad__open" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-expand"/></svg></span>
+                <span class="pad__meta">
+                  <span class="pad__title">Dance</span>
+                  <span class="pad__sub">2025</span>
+                </span>
+                <span class="visually-hidden">— view larger</span>
+              </button>
+            </li>
+            <li class="pad">
+              <button class="pad__btn" type="button"
+                data-modal-src="erosyn/web/erosyn-cover-ep-warehouse-800.jpg"
+                data-modal-full="erosyn/04-release-art/templates/erosyn-ep-cover-template-warehouse-logo-3000-v01.png"
+                data-modal-idx="V/10"
+                data-modal-title="American Grime @ Lost City Brewery · 2025"
+                data-modal-meta="Cover · 2025"
+                data-modal-alt="Cover art for American Grime @ Lost City Brewery"
+                data-modal-desc="Opening set for American Grime, July 2025.">
+                <span class="pad__frame art art--cover" data-fallback>
+                  <img src="erosyn/web/erosyn-cover-ep-warehouse-800.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">
+                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">erosyn-cover-ep-warehouse-800.jpg</span></span>
+                </span>
+                <span class="pad__idx" aria-hidden="true">V/10</span>
+                <span class="pad__open" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-expand"/></svg></span>
+                <span class="pad__meta">
+                  <span class="pad__title">American Grime @ Lost City Brewery</span>
+                  <span class="pad__sub">2025</span>
+                </span>
+                <span class="visually-hidden">— view larger</span>
+              </button>
+            </li>
+            <li class="pad">
+              <button class="pad__btn" type="button"
+                data-modal-src="erosyn/web/releases/eroverse-mix.jpg"
+                data-modal-full="erosyn/web/releases/eroverse-mix.jpg"
+                data-modal-idx="V/11"
+                data-modal-title="Welcome to the Eroverse · 2025"
+                data-modal-meta="Cover · 2025"
+                data-modal-alt="Cover art for Welcome to the Eroverse"
+                data-modal-desc="SAP the Musical :)">
+                <span class="pad__frame art art--cover" data-fallback>
+                  <img src="erosyn/web/releases/eroverse-mix.jpg" alt="" width="500" height="500" loading="lazy" decoding="async">
+                  <span class="media-fallback" aria-hidden="true"><span class="media-fallback__label">Image unavailable</span><span class="media-fallback__path">eroverse-mix.jpg</span></span>
+                </span>
+                <span class="pad__idx" aria-hidden="true">V/11</span>
+                <span class="pad__open" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-expand"/></svg></span>
+                <span class="pad__meta">
+                  <span class="pad__title">Welcome to the Eroverse</span>
+                  <span class="pad__sub">2025</span>
                 </span>
                 <span class="visually-hidden">— view larger</span>
               </button>
@@ -6196,8 +6345,8 @@
           </ul>
 
           <div class="pool__foot">
-            <p>Making a flyer or announcing a show? Grab the artwork here, or get in touch if you need another format.</p>
-            <a class="btn btn--ghost btn--sm" href="#contact" data-reason="booking">Ask about artwork</a>
+            <p>Putting me on a flyer? Logos, the press photo and screen-ready files are in the press kit. Need a different size? Just ask.</p>
+            <a class="btn btn--ghost btn--sm" href="#press" data-scroll-target="promoter-files">Get promoter files</a>
           </div>
         </section>
 
@@ -6210,7 +6359,7 @@
               <p class="view__idx">04 / Connor</p>
               <h1 class="view__title" id="about-title" tabindex="-1" data-view-heading>About</h1>
             </div>
-            <p class="view__desc">A little about the person behind the music.</p>
+            <p class="view__desc">Based in Miami. Previously SAP.</p>
           </header>
 
           <div class="device view__body">
@@ -6232,9 +6381,11 @@
               <div class="panel__bar" aria-hidden="true"><span><b>Notes</b></span><span>Bio · Sound</span></div>
               <div class="device__notes">
                 <!-- Voice: existing artist descriptions; verified facts in press-copy.json. -->
-                <p class="device__lead">I'm Connor. I make music and DJ as Erosyn, based in Miami.</p>
-                <p>Dubstep, grime, DnB, psytrance, electro, hardstyle and old-school rave all find their way into what I make and play.</p>
-                <p>You might know the older tracks as SAP. Start with Scorcher, or get lost in a mix. If you're here listening, thank you.</p>
+                <p class="device__lead">Hey, I'm Connor.</p>
+                <p>I make bass music and DJ as Erosyn, out of Miami. If you've been around a while you might know the older stuff as SAP.</p>
+                <p>Some of it is chill and melodic, some of it gets psychedelic, and a lot of it is deep, spacey and dark. Some of it is just big alien-booty bass. I flip things nobody else would, and I play sets that build from warm-up into the heavy end of dubstep and grime.</p>
+                <p>I've opened for American Grime at Lost City Brewery and hauled a set up to AfterJinx in Philly in December. Scorcher is my first single on streaming.</p>
+                <p>Want the most “me” version? Start with Welcome to the Eroverse. Want the newest? Scorcher. Either way: don't worry, you're early.</p>
                 <div class="device__actions">
                   <!-- BRAND ASSET: press one-sheet PDF -->
                   <a class="btn btn--ghost btn--sm" href="erosyn/02-press-kit/one-sheet/erosyn-one-sheet-press-v01.pdf">Press one-sheet (PDF)</a>
@@ -6245,13 +6396,12 @@
             </div>
 
             <div class="panel device__params">
-              <div class="panel__bar" aria-hidden="true"><span><b>At a glance</b></span><span>05</span></div>
+              <div class="panel__bar" aria-hidden="true"><span><b>At a glance</b></span><span>04</span></div>
               <dl class="params">
-                <div class="param"><dt><span class="knob" style="--turn:.18" aria-hidden="true"></span>Base</dt><dd>Miami, FL</dd></div>
-                <div class="param"><dt><span class="knob" style="--turn:.5" aria-hidden="true"></span>Format</dt><dd>Producer / DJ</dd></div>
-                <div class="param"><dt><span class="knob" style="--turn:.92" aria-hidden="true"></span>Sound</dt><dd>Hybrid bass</dd></div>
-                <div class="param"><dt><span class="knob" style="--turn:.74" aria-hidden="true"></span>Listen</dt><dd>Tracks, flips and DJ sets</dd></div>
+                <div class="param"><dt><span class="knob" style="--turn:.18" aria-hidden="true"></span>Based in</dt><dd>Miami, FL</dd></div>
                 <div class="param"><dt><span class="knob" style="--turn:0" aria-hidden="true"></span>Previously</dt><dd>SAP</dd></div>
+                <div class="param"><dt><span class="knob" style="--turn:.74" aria-hidden="true"></span>Played</dt><dd>American Grime (opening), AfterJinx Philadelphia</dd></div>
+                <div class="param"><dt><span class="knob" style="--turn:.5" aria-hidden="true"></span>Start with</dt><dd>Welcome to the Eroverse</dd></div>
               </dl>
             </div>
 
@@ -6271,19 +6421,39 @@
         <section class="view" id="shows" aria-labelledby="shows-title">
           <header class="view__head">
             <div>
-              <p class="view__idx">05 / Dates</p>
+              <p class="view__idx">05 / Where I've played</p>
               <h1 class="view__title" id="shows-title" tabindex="-1" data-view-heading>Shows</h1>
             </div>
-            <p class="view__desc">Want to catch a set? Confirmed dates will appear here.</p>
+            <p class="view__desc">New dates go up here as soon as they're locked in. Until then, here's where I've been.</p>
           </header>
 
           <div class="shows view__body">
             <div class="panel shows__panel">
-              <div class="panel__bar"><b>Dates</b><span>Announcements</span></div>
+              <div class="panel__bar"><b>Past sets</b><span>Recorded</span></div>
+              <ol class="show-list" id="past-sets">
+                <li class="show">
+                  <div class="show__date">
+                    <time datetime="2025-12-29"><span class="show__weekday">Mon</span><span class="show__day">29</span><span class="show__month">Dec 2025</span></time>
+                  </div>
+                  <div class="show__where">
+                    <p class="show__city">AfterJinx, Philadelphia</p>
+                    <p class="show__venue">Set recording on SoundCloud.</p>
+                  </div>
+                  <a class="ext-link" href="https://soundcloud.com/erosynmusic/sap-afterjinx-set-12292025" target="_blank" rel="noopener">Listen<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="visually-hidden"> — AfterJinx set (opens in a new tab)</span></a>
+                </li>
+                <li class="show">
+                  <div class="show__date">
+                    <time datetime="2025-07-11"><span class="show__weekday">Fri</span><span class="show__day">11</span><span class="show__month">Jul 2025</span></time>
+                  </div>
+                  <div class="show__where">
+                    <p class="show__city">Lost City Brewery</p>
+                    <p class="show__venue">Opening for American Grime. Set recording on SoundCloud.</p>
+                  </div>
+                  <a class="ext-link" href="https://soundcloud.com/erosynmusic/sap-ag-set-7112025" target="_blank" rel="noopener">Listen<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="visually-hidden"> — American Grime set (opens in a new tab)</span></a>
+                </li>
+              </ol>
               <div class="shows-empty" id="shows-empty">
-                <p id="shows-empty-text">No confirmed dates are published here yet.</p>
-                <p>For a show or guest mix, send an inquiry below.</p>
-                <a class="btn btn--ghost btn--sm" href="#contact" data-reason="booking">Send a booking inquiry</a>
+                <p id="shows-empty-text">No upcoming dates yet.</p>
               </div>
             </div>
 
@@ -6296,13 +6466,13 @@
               <div class="booking-card__body">
                 <h2 id="booking-card-title">Got a night in mind?</h2>
                 <!-- SOURCE: Erosyn press one-sheet v01 (booking copy, live identity) -->
-                <p>Tell me about the room, the lineup and the set you have in mind.</p>
+                <p>Tell me about the room, the lineup and what kind of set you need: opener, warm-up, or something heavier.</p>
                 <ul>
                   <li>DJ sets and guest mixes</li>
-                  <li>Include your date, venue and set length</li>
-                  <li>Discuss setup and details by email</li>
+                  <li>Send your date, venue and set length</li>
+                  <li>We'll sort the details over email</li>
                 </ul>
-                <a class="btn btn--primary" href="#contact" data-reason="booking">Booking inquiry</a>
+                <a class="btn btn--primary" href="#contact" data-reason="booking">Send a booking inquiry</a>
               </div>
             </aside>
           </div>
@@ -6317,7 +6487,7 @@
               <p class="view__idx">06 / Bio &amp; downloads</p>
               <h1 class="view__title" id="press-title" tabindex="-1" data-view-heading>Press</h1>
             </div>
-            <p class="view__desc">A short bio, current release links and artwork for your feature or show announcement.</p>
+            <p class="view__desc">Bio, links, photos and promoter files for your feature or show announcement.</p>
           </header>
 
           <div class="log press-materials view__body">
@@ -6325,11 +6495,32 @@
               <p class="panel__bar"><b>Press kit</b><span>Artist materials</span></p>
               <div class="cutting__body">
                 <h2>About Erosyn</h2>
-                <p>Erosyn is the electronic music project of Miami-based producer and DJ Connor, previously known as SAP. His music and sets draw on dubstep, grime, drum and bass, psytrance, electro, hardstyle and old-school rave. Scorcher, released November 5, 2026, is available on Spotify, Apple Music and SoundCloud.</p>
-                <a class="btn btn--primary" href="erosyn/02-press-kit/one-sheet/erosyn-one-sheet-press-v01.pdf">Download press sheet</a>
-                <a class="btn btn--ghost" href="erosyn/02-press-kit/press-bio.md" download>Download text bio</a>
-                <a class="btn btn--ghost" href="#visuals">Browse artwork</a>
-                <a class="btn btn--ghost" href="#contact" data-reason="press">Press inquiry</a>
+                <p>Erosyn is the Miami bass music project of producer and DJ Connor, known to earlier listeners as SAP. His tracks and sets run from chill, melodic bass to deep, spacey and dark dubstep and grime, with a habit of flipping tracks nobody else would touch. He has opened for American Grime at Lost City Brewery and played AfterJinx in Philadelphia. His debut streaming single, Scorcher, came out November 5, 2026 on Spotify, Apple Music and SoundCloud. His catalog of flips, mixes and live sets streams free on SoundCloud.</p>
+                <h3>Lineup bio</h3>
+                <p>Erosyn is Miami producer and DJ Connor, formerly SAP: melodic-to-dark bass music, unlikely flips, and sets built for the heavy end of the night.</p>
+                <figure class="press-quote">
+                  <blockquote>
+                    <p>“Of all the mixes I've done so far, this one feels like it's the most authentically ‘me.’”</p>
+                  </blockquote>
+                  <figcaption>Connor, on Welcome to the Eroverse</figcaption>
+                </figure>
+                <h3>Downloads</h3>
+                <div class="download-row">
+                  <a class="btn btn--primary" href="erosyn/02-press-kit/one-sheet/erosyn-one-sheet-press-v01.pdf">Download press sheet</a>
+                  <a class="btn btn--ghost" href="erosyn/02-press-kit/press-bio.md" download>Download text bio</a>
+                  <a class="btn btn--ghost" href="erosyn/02-press-kit/photos/erosyn-press-photo-headshot-bw-redrim-square-v01.jpg" download>Press photo</a>
+                  <a class="btn btn--ghost" href="#visuals">Browse covers</a>
+                  <a class="btn btn--ghost" href="#contact" data-reason="press">Press inquiry</a>
+                </div>
+                <h3 id="promoter-files">Promoter files</h3>
+                <p>Logos, a flyer template, stage-screen stills and a banner. These are layout files, not release covers.</p>
+                <div class="download-row">
+                  <a class="btn btn--ghost btn--sm" href="erosyn/01-logos/png/erosyn-logo-wordmark-white-transparent-v01.png" download>Wordmark</a>
+                  <a class="btn btn--ghost btn--sm" href="erosyn/05-live-visuals/flyers/erosyn-flyer-template-11x17-v01.png" download>Flyer template</a>
+                  <a class="btn btn--ghost btn--sm" href="erosyn/05-live-visuals/stage-screens/erosyn-stage-screen-logo-1920x1080-v01.png" download>Stage screen</a>
+                  <a class="btn btn--ghost btn--sm" href="erosyn/05-live-visuals/stage-screens/erosyn-vj-loop-still-warehouse-redline-1920x1080-v01.png" download>Stage-screen still</a>
+                  <a class="btn btn--ghost btn--sm" href="erosyn/03-social/banners/erosyn-banner-wide-waveform-2480x520-v01.png" download>Banner</a>
+                </div>
               </div>
             </article>
           </div>
@@ -6341,10 +6532,10 @@
         <section class="view" id="contact" aria-labelledby="contact-title">
           <header class="view__head">
             <div>
-              <p class="view__idx">07 / Inquiries</p>
+              <p class="view__idx">07 / Say hi</p>
               <h1 class="view__title" id="contact-title" tabindex="-1" data-view-heading>Contact</h1>
             </div>
-            <p class="view__desc">Bookings, press, collaborations, or just saying hello. Tell me what you have in mind.</p>
+            <p class="view__desc">Bookings, press, collabs, or just telling me a track slapped. It all lands in the same inbox.</p>
           </header>
 
           <div class="record view__body">
@@ -6352,17 +6543,17 @@
               <div class="panel__bar" aria-hidden="true"><span><b>Get in touch</b></span><span>Booking / Press / Hello</span></div>
               <div class="routing__body">
                 <!-- SOURCE: Erosyn press one-sheet v01 (booking copy) -->
-                <p class="routing__lede">Got a show, a track, or an idea to share? Start here.</p>
+                <p class="routing__lede">Got a show, a track, or an idea? Start here.</p>
                 <dl class="channels">
-                  <div><dt>Booking</dt><dd>Include your date, city, venue, capacity and proposed set length.</dd></div>
-                  <div><dt>Press</dt><dd>Interviews, features and release coverage. Include your outlet and deadline.</dd></div>
-                  <div><dt>Collaboration</dt><dd>Making something together? Send a link and a little about the idea.</dd></div>
-                  <div><dt>General</dt><dd>Anything else.</dd></div>
+                  <div><dt>Booking</dt><dd>Your date, city, venue, capacity and set length.</dd></div>
+                  <div><dt>Press</dt><dd>Interviews, features, premieres. Include your outlet and deadline.</dd></div>
+                  <div><dt>Collab</dt><dd>Making something together? Send a link and the idea.</dd></div>
+                  <div><dt>General</dt><dd>Anything else. Yes, including track IDs.</dd></div>
                 </dl>
                 <div class="routing__assets">
                   <!-- BRAND ASSET: press one-sheet PDF -->
                   <a class="btn btn--ghost btn--sm" href="erosyn/02-press-kit/one-sheet/erosyn-one-sheet-press-v01.pdf">One-sheet (PDF)</a>
-                  <a class="btn btn--ghost btn--sm" href="#visuals">Visual kit</a>
+                  <a class="btn btn--ghost btn--sm" href="#press" data-scroll-target="promoter-files">Promoter files</a>
                 </div>
               </div>
             </div>
@@ -6372,7 +6563,7 @@
               <!-- Booking destination confirmed by Dave: erosynmusic@gmail.com. -->
               <form class="form" id="inquiry-form" action="mailto:erosynmusic@gmail.com" method="post" enctype="text/plain" aria-labelledby="form-title">
                 <h2 class="visually-hidden" id="form-title">Prepare an email inquiry</h2>
-                <p class="form__req">Fill in all four fields. Then open the draft in your email app to send it.</p>
+                <p class="form__req">Fill in all four fields, then open the draft in your email app to send it.</p>
 
                 <div class="form__row">
                   <div class="field">
@@ -6420,8 +6611,8 @@
 
                 <p class="form__status" id="form-status" role="status"></p>
                 <textarea class="input" id="email-copy" readonly aria-label="Prepared inquiry to copy" rows="5" hidden></textarea>
-                <p class="field__hint">Booking: <a href="mailto:erosynmusic@gmail.com">erosynmusic@gmail.com</a>. The button prepares a draft. Send it from your email app when you are ready.</p>
-                <p class="field__hint" id="memory-note">Theme, last view, and last track stay on this device. This page does not send your inquiry. <button class="linkish" type="button" id="memory-clear">Clear saved data</button></p>
+                <p class="field__hint"><a href="mailto:erosynmusic@gmail.com">erosynmusic@gmail.com</a>. This button just prepares a draft. Nothing sends until you hit send.</p>
+                <p class="field__hint" id="memory-note">Theme, last view and last track stay on this device. This page does not send your inquiry. <button class="linkish" type="button" id="memory-clear">Clear saved data</button></p>
                 <p class="visually-hidden" id="memory-status" role="status"></p>
                 <noscript><p class="form__noscript">Email <a href="mailto:erosynmusic@gmail.com">erosynmusic@gmail.com</a> with your date, city, venue, capacity, and set length.</p></noscript>
               </form>
@@ -6451,7 +6642,7 @@
 
       <span class="meters" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       <a class="status__next" id="status-next" href="#music" hidden><b>Next</b><span id="status-next-text">Pick a track</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></a>
-      <p class="status__desc">Bass music from Miami. Finding beauty in the dark.</p>
+      <p class="status__desc">Miami bass music. Don't worry, you're early.</p>
 
       <nav class="status__nav" aria-label="Footer">
         <ul>
