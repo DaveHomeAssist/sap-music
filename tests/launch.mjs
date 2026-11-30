@@ -27,7 +27,7 @@ try {
       await page.route('https://w.soundcloud.com/**', route => route.fulfill({ contentType: 'text/html', body: '<p>Player test</p>' }));
       await page.goto(origin);
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://erosynmusic.com/');
-      assert.equal(await page.locator('.hero__headline').innerText(), 'Scorcher is out now.');
+      assert.equal(await page.locator('.hero__headline').innerText(), 'Scorcher is out.');
       const links = page.getByRole('navigation', { name: 'Listen to Scorcher' }).getByRole('link');
       assert.equal(await links.count(), 3);
       for (const link of await links.all()) {
@@ -36,11 +36,13 @@ try {
         assert.ok(box && box.x >= 0 && box.y >= 0 && box.x + box.width <= width + 1 && box.y + box.height <= height + 1, `Home link clipped at ${width}x${height}`);
         assert.match(await link.getAttribute('href'), /^https:\/\/(open.spotify.com|music.apple.com|soundcloud.com)\//);
       }
-      await page.getByRole('link', { name: 'Listen to Scorcher', exact: true }).click();
+      await page.getByRole('link', { name: 'Play Scorcher here', exact: true }).click();
       assert.equal(await page.locator('[data-track]').count(), 11);
       assert.equal(await page.locator('#deck-title').innerText(), 'Scorcher');
       assert.equal(await page.locator('#deck-runtime').innerText(), '3:30');
-      assert.equal(await page.locator('#deck-player iframe').count(), 0);
+      const opened = page.locator('#deck-player iframe');
+      await opened.waitFor({ state: 'attached' });
+      assert.equal(new URL(await opened.getAttribute('src')).searchParams.get('url'), 'https://soundcloud.com/erosynmusic/scorcher');
       await page.locator('#deck-art').scrollIntoViewIfNeeded();
       await page.waitForFunction(() => document.getElementById('deck-art').naturalWidth > 0);
       assert.ok(await page.locator('#deck-art').evaluate(img => img.naturalWidth > 0));

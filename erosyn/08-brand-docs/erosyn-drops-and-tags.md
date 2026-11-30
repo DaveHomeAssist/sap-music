@@ -1,3 +1,5 @@
+Draft concepts only. Connor hasn't approved any of these lines. They read more serious than his voice (see May 6, 2026 brand call).
+
 # 🔊 Erosyn Sonic Identity
 
 - Sonic identity should feel like a corrupted rave system booting under pressure.

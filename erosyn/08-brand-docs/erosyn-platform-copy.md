@@ -2,7 +2,7 @@
 
 ## Short bio
 
-Finding beauty in the dark. Music and DJ sets from Miami.
+Finding beauty in the dark. Miami bass music. Don't worry, you're early.
 
 ## Scorcher
 

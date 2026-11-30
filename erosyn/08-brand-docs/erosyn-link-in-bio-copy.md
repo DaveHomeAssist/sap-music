@@ -1,7 +1,7 @@
 # Erosyn link in bio
 
 Finding beauty in the dark.
-Music and DJ sets from Miami.
+Miami bass music. Formerly SAP.
 
 1. [Listen to Scorcher](https://erosynmusic.com/#music)
 2. [Tracks and mixes](https://soundcloud.com/erosynmusic)

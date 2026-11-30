@@ -2,7 +2,9 @@
 
 ## Short bio
 
-Erosyn is the electronic music project of Miami-based producer and DJ Connor, previously known as SAP. His music and sets draw on dubstep, grime, drum and bass, psytrance, electro, hardstyle and old-school rave. Scorcher, released November 5, 2026, is available on Spotify, Apple Music and SoundCloud.
+Erosyn is the Miami bass music project of producer and DJ Connor, known to earlier listeners as SAP. His tracks and sets run from chill, melodic bass to deep, spacey and dark dubstep and grime, with a habit of flipping tracks nobody else would touch. He has opened for American Grime at Lost City Brewery and played AfterJinx in Philadelphia. His debut streaming single, Scorcher, came out November 5, 2026 on Spotify, Apple Music and SoundCloud. His catalog of flips, mixes and live sets streams free on SoundCloud.
+
+Lineup bio, about 25 words: Erosyn is Miami producer and DJ Connor, formerly SAP: melodic-to-dark bass music, unlikely flips, and sets built for the heavy end of the night.
 
 ## Booking
 
