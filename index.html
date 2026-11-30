@@ -3403,6 +3403,17 @@
       gap: .5rem;
     }
 
+    /* The press kit is taller than a laptop panel. Scroll inside the card so the downloads stay reachable. */
+    .app .press-materials .cutting--lead {
+      min-height: 0;
+    }
+
+    .app .press-materials .cutting__body {
+      justify-content: flex-start;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
     /* =========================================================
        18. CONTACT — record panel + form
        ========================================================= */
