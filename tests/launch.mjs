@@ -28,6 +28,18 @@ try {
       await page.goto(origin);
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://erosynmusic.com/');
       assert.equal(await page.locator('.hero__headline').innerText(), 'Scorcher is out.');
+      const cover = page.getByRole('img', { name: 'Scorcher single cover', exact: true });
+      assert.equal(await cover.getAttribute('src'), 'erosyn/web/releases/scorcher.jpg');
+      assert.ok(await cover.evaluate(img => img.complete && img.naturalWidth === 500));
+      const coverBox = await cover.boundingBox();
+      const heroBox = await page.locator('.home__id').boundingBox();
+      const arrangementBox = await page.locator('.arrange').boundingBox();
+      assert.ok(coverBox && coverBox.height > 0 && heroBox && arrangementBox);
+      if (width >= 1024) {
+        assert.ok(arrangementBox.x >= heroBox.x + heroBox.width, 'Arrangement remains beside the hero');
+      } else {
+        assert.ok(arrangementBox.y >= heroBox.y + heroBox.height, 'Arrangement remains below the hero');
+      }
       const links = page.getByRole('navigation', { name: 'Listen to Scorcher' }).getByRole('link');
       assert.equal(await links.count(), 3);
       for (const link of await links.all()) {

@@ -1431,39 +1431,16 @@
       color: var(--text);
     }
 
-    .home__media {
+    .home__backdrop {
       position: absolute;
       inset: 0;
       z-index: 0;
-      overflow: hidden;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 55% 70% at 74% 38%, rgba(158, 0, 24, .6), transparent 72%),
-        radial-gradient(ellipse 30% 45% at 86% 70%, rgba(255, 27, 27, .18), transparent 70%),
+        radial-gradient(ellipse 55% 70% at 74% 38%, rgba(158, 0, 24, .45), transparent 72%),
+        radial-gradient(ellipse 30% 45% at 86% 70%, rgba(255, 27, 27, .14), transparent 70%),
         repeating-linear-gradient(90deg, rgba(244, 239, 231, .03) 0 2px, transparent 2px 132px),
         linear-gradient(180deg, #140506 0%, #070404 55%, #050505 100%);
-    }
-
-    .home__media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 62%;
-      filter: saturate(.95) contrast(1.06) brightness(.72);
-    }
-
-    .home__media.is-missing img {
-      opacity: 0;
-    }
-
-    .home__media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(270deg, rgba(255, 27, 27, .16), transparent 14%),
-        linear-gradient(0deg, rgba(5, 5, 5, .85), transparent 45%),
-        linear-gradient(90deg, rgba(5, 5, 5, .7), rgba(5, 5, 5, .2) 60%, rgba(5, 5, 5, .45));
     }
 
     .home__fx {
@@ -1522,6 +1499,23 @@
       background: linear-gradient(180deg, rgba(5, 5, 5, .5), rgba(5, 5, 5, .86));
     }
 
+    .hero__cover {
+      display: block;
+      width: 100%;
+      height: clamp(140px, 22vh, 260px);
+      margin-bottom: .75rem;
+      object-fit: contain;
+    }
+
+    @media (min-width: 1024px) {
+      .app .hero__cover {
+        flex: 1 1 auto;
+        height: 0;
+        min-height: 0;
+        max-height: 500px;
+      }
+    }
+
     .home__id::before {
       content: "";
       position: absolute;
@@ -1576,14 +1570,14 @@
 
     .wordmark__img {
       width: auto;
-      height: clamp(84px, 20vh, 200px);
+      height: clamp(44px, 8vh, 88px);
       filter: drop-shadow(0 0 24px rgba(255, 27, 27, .22));
     }
 
     .wordmark__fallback {
       display: none;
       color: var(--bone-white);
-      font-size: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+      font-size: clamp(2.25rem, 2rem + 2vw, 4rem);
       line-height: .95;
       text-shadow: 0 0 2px rgba(255, 27, 27, .9), 0 0 24px rgba(255, 27, 27, .55);
     }
@@ -5670,11 +5664,7 @@
              C. HOME — arrangement view (hero)
              ====================================================== -->
         <section class="view view--home scheme-dark" id="home" aria-labelledby="home-title">
-          <div class="home__media" data-fallback>
-            <!-- BRAND ASSET: clean warehouse source select (erosyn/07-source-selects/erosyn-source-select-c-warehouse-clean-v01.png), web copy.
-                 The hero banner has type baked in, so it stays the social preview image instead. -->
-            <img src="erosyn/web/erosyn-home-warehouse-1600.jpg" alt="" width="1600" height="1687" fetchpriority="high" decoding="async">
-          </div>
+          <div class="home__backdrop" aria-hidden="true"></div>
           <div class="home__fx" aria-hidden="true">
             <div class="home__wash"></div>
             <div class="home__noise"></div>
@@ -5682,6 +5672,7 @@
 
           <div class="home__grid">
             <div class="panel home__id">
+              <img class="hero__cover" src="erosyn/web/releases/scorcher.jpg" alt="Scorcher single cover" width="500" height="500" fetchpriority="high" decoding="async">
               <p class="hero__meta mono">
                 <span class="hero__dot" aria-hidden="true"></span>
                 <span>New single</span><span class="sep" aria-hidden="true">/</span><time datetime="2026-11-05">5 November 2026</time>
