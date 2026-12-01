@@ -1,0 +1,120 @@
+# Puts Connor's Pages CMS edits (content/artist.json, content/shows.json) live.
+# Each save: validate the content, regenerate the pages, run the full site
+# checks, then commit the pages to main, which Vercel deploys. If the content
+# is invalid or a check fails, the live site is left unchanged and
+# content/publish-status.json tells Connor what happened. A failed site check
+# also opens an issue for Dave. The daily run moves passed shows to Past sets.
+name: Publish Connor's edits
+on:
+  push:
+    branches: [main]
+    paths: ['content/artist.json', 'content/shows.json']
+  schedule:
+    - cron: '7 5 * * *' # 00:07 EST / 01:07 EDT
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: publish-content
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      TZ: America/New_York
+      BRANCH: ${{ github.ref_name }} # main for saves and the daily run; any branch when run by hand for testing
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: 24
+      - name: Install checkers
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet reportlab==5.1.3
+          npm install --no-save --package-lock=false playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Check and publish
+        run: |
+          set -uo pipefail
+          PY="$RUNNER_TEMP/venv/bin/python"
+          export PYTHON="$PY" # tests/content.mjs also checks the press-sheet fit
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ "${{ github.event_name }}" = schedule ]; then
+            subject='Move passed shows to Past sets'
+          else
+            subject="Publish Connor's edit: $(git log -1 --format=%s "origin/$BRANCH")"
+          fi
+
+          push_status() { # state, message
+            git reset --hard -q "origin/$BRANCH"
+            python3 tools/publish-status.py "$1" "$2"
+            git add content/publish-status.json
+            git diff --cached --quiet || git commit -q -m "Publish status: $1"
+            git push -q origin "HEAD:$BRANCH"
+          }
+
+          for attempt in 1 2 3; do
+            git fetch -q origin "$BRANCH" && git reset --hard -q "origin/$BRANCH"
+
+            "$PY" tools/apply-content.py > "$RUNNER_TEMP/apply.log" 2>&1
+            code=$?
+            cat "$RUNNER_TEMP/apply.log"
+            if [ $code -eq 2 ]; then
+              reason=$(sed -n 's/^CONTENT ERROR: //p' "$RUNNER_TEMP/apply.log")
+              push_status 'Not published' "$reason Fix it and save again. The live site has not changed." && exit 0
+              continue
+            elif [ $code -ne 0 ]; then
+              echo "::error::apply-content.py failed"; break
+            fi
+
+            if git diff --quiet; then
+              echo 'Pages already match the content.'
+              if [ "${{ github.event_name }}" != schedule ]; then
+                push_status 'Live' 'Your last save is live on erosynmusic.com (it needed no page changes).' && exit 0
+                continue
+              fi
+              exit 0
+            fi
+
+            failed=''
+            for check in api-origin audit content booking launch search-pages editorial security layout; do
+              node "tests/$check.mjs" || { failed=$check; break; }
+            done
+            if [ -n "$failed" ]; then
+              echo "::error::Site check $failed failed; nothing was published"
+              push_status 'Not published' "Your edit passed the content checks, but a site check ($failed) failed, so nothing went live. Dave has been notified. The live site has not changed."
+              title="Connor's edit did not publish"
+              body="The publish workflow stopped at tests/$failed.mjs for: $subject. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+              if [ -n "$open" ]; then gh issue comment "$open" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+              exit 1
+            fi
+
+            if [ "${{ github.event_name }}" != schedule ]; then
+              python3 tools/publish-status.py 'Live' 'Published. erosynmusic.com shows your changes within a couple of minutes.'
+            fi
+            press_changed=''
+            git diff --quiet erosyn/02-press-kit/press-copy.json || press_changed=1
+            git add -A index.html music press sitemap.xml erosyn/02-press-kit/press-copy.json erosyn/02-press-kit/press-bio.md content/publish-status.json
+            git commit -q -m "$subject"
+            if git push -q origin "HEAD:$BRANCH"; then
+              if [ -n "$press_changed" ]; then
+                # The PDF keeps its cached -v01 name, so Dave rebuilds it under a new version by hand.
+                title='Press sheet PDF needs a rebuild'
+                body="Connor's edit changed the press copy ($subject, $(git rev-parse --short HEAD)). The site and text bio are updated; rebuild the PDF and PNG under a new -vNN name with tools/build-press-sheet.py."
+                open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+                if [ -n "$open" ]; then gh issue comment "$open" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+              fi
+              exit 0
+            fi
+            echo "$BRANCH moved during the run; trying again ($attempt)"
+          done
+          exit 1

@@ -200,8 +200,10 @@ try {
     const problems = [];
     const de = document.documentElement;
     if (de.scrollWidth - de.clientWidth > 0) problems.push(`page scrolls sideways by ${de.scrollWidth - de.clientWidth}px`);
-    const rows = [...document.querySelectorAll('#past-sets .show')].filter((row) => !row.hidden && row.getBoundingClientRect().height > 0);
-    if (rows.length < 2) problems.push(`expected past sets, found ${rows.length}`);
+    // Rows come from content/shows.json (upcoming and past lists); every rendered row must be visible.
+    const all = [...document.querySelectorAll('.show-list .show')];
+    const rows = all.filter((row) => !row.hidden && row.getBoundingClientRect().height > 0);
+    if (rows.length !== all.length) problems.push(`${all.length - rows.length} of ${all.length} shows are hidden`);
     const overlaps = (a, b) => a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;
     for (const row of rows) {
       const label = row.querySelector('.show__city')?.textContent?.trim() || 'show';
@@ -211,8 +213,8 @@ try {
       });
       const date = row.querySelector('.show__date').getBoundingClientRect();
       const city = row.querySelector('.show__city').getBoundingClientRect();
-      const venue = row.querySelector('.show__venue').getBoundingClientRect();
-      const link = row.querySelector('a').getBoundingClientRect();
+      const venue = row.querySelector('.show__venue')?.getBoundingClientRect();
+      const link = row.querySelector('a')?.getBoundingClientRect();
       for (let i = 0; i < parts.length - 1; i++) {
         const gap = parts[i + 1].box.top - parts[i].box.bottom;
         if (gap < 4) problems.push(`${label}: ${parts[i].name} to ${parts[i + 1].name} gap is ${gap.toFixed(1)}px`);
@@ -225,7 +227,7 @@ try {
         if (part.box.left < date.left - 0.5) problems.push(`${label}: ${part.name} leaves the date column`);
         if (part.box.right > city.left - 8) problems.push(`${label}: ${part.name} crowds the venue`);
       }
-      if (overlaps(date, city) || overlaps(date, venue) || overlaps(date, link)) problems.push(`${label}: date overlaps the venue or the listen link`);
+      if (overlaps(date, city) || (venue && overlaps(date, venue)) || (link && overlaps(date, link))) problems.push(`${label}: date overlaps the venue or the listen link`);
     }
     return problems;
   }

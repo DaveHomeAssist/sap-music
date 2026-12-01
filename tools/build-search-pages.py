@@ -160,7 +160,7 @@ def page(path, title, description, body, image, image_alt, schema="", share_size
   <main class="wrap">
 {body}
   </main>
-  <footer><div class="wrap"><a href="/">Erosyn home</a> · Miami, FL</div></footer>
+  <footer><div class="wrap"><a href="/">Erosyn home</a> · {escape(KIT["location"])}</div></footer>
 </body>
 </html>
 """

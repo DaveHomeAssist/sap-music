@@ -55,7 +55,11 @@ try {
         await page.goto(`${origin}/#${view}`);
         const bounds = await page.evaluate(() => ({ width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight, innerWidth, innerHeight }));
         assert.ok(bounds.width <= width + 1 && bounds.height <= height + 1, `${view} ${width}x${height} overflows: ${JSON.stringify(bounds)}`);
-        if (view === 'shows') assert.match(await page.locator('#shows-empty').innerText(), /No upcoming dates yet/);
+        if (view === 'shows') {
+          // Shows come from content/shows.json: either upcoming dates or the empty note, never neither.
+          if (await page.locator('#upcoming-sets').count()) assert.ok(await page.locator('#upcoming-sets .show').count() > 0);
+          else assert.match(await page.locator('#shows-empty').innerText(), /No upcoming dates yet/);
+        }
         if (view === 'press') assert.match(await page.locator('#press blockquote').innerText(), /most authentically/);
         await page.waitForTimeout(250);
         if (process.env.SCREENSHOTS && width === 375) await page.screenshot({ path: `/tmp/erosyn-${view}-${theme}.png` });

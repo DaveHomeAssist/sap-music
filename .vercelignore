@@ -11,3 +11,5 @@
 /.github
 /.claude
 /.env.example
+/content
+/.pages.yml

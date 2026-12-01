@@ -31,6 +31,10 @@ Production is served by Vercel, the canonical host for the site and its `api/` f
 
 Versioned files (a `-vNN` name under `erosyn/`, and every `.woff2` under `fonts/`) are cached for a year. HTML, the API, and unversioned files such as `erosyn/web/*.png` are not. Ship a new filename when one of those cached files changes. Rebuild the responsive image derivatives with `python3 tools/build-responsive-images.py` (Pillow, with AVIF support). Web Analytics and Speed Insights are included on the content pages and record visits only after both are enabled on the Vercel project.
 
+## Artist editor
+
+Connor edits the tagline, location, bio, booking note and Shows list in [Pages CMS](https://app.pagescms.org). Each save is checked, applied to the pages by `tools/apply-content.py`, run through the full test suite, and published by `.github/workflows/publish.yml`. The editor's read-only Publish status page tells him whether the save went live. Details are in `CLAUDE.md`.
+
 ## Press materials
 
 The current [press sheet](erosyn/02-press-kit/one-sheet/erosyn-one-sheet-press-v01.pdf) has selectable text and clickable links. Its [text bio](erosyn/02-press-kit/press-bio.md) is available separately. Rebuild from `erosyn/02-press-kit/press-copy.json` with `python3 tools/build-press-sheet.py` (ReportLab required), then render its matching PNG preview with Poppler. Retired `/sap.html` and `/brand.html` routes redirect to Erosyn; Git preserves their original content.
@@ -42,7 +46,7 @@ Scorcher, the new Erosyn single, was released on November 5, 2026. The homepage 
 ## Notable features
 - **Click-to-play release cards** — poster art loads first, SoundCloud iframes lazy-load on interaction
 - **Press toolkit** — bio, assets, and links for press / venues / promoters
-- **Shows** — no dates displayed until artist confirmation; booking inquiries prepare an email to `erosynmusic@gmail.com` with a copy fallback
+- **Shows** — upcoming and past dates from Connor's editor (`content/shows.json`), sorted by date; booking inquiries prepare an email to `erosynmusic@gmail.com` with a copy fallback
 - **Erosyn rhythm machine** — standalone interactive page at `/drum-machine.html`, with dubstep, grime, DnB, psytrance, electro, hardstyle, and rave kits
 
 ## Drum machine audio notes

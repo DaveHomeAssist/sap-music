@@ -2915,6 +2915,22 @@
         min-height: 0;
         overflow-y: auto;
       }
+
+      /* With upcoming dates (generated from content/shows.json), both lists share one scroll area and their bars stay pinned. */
+      .app .shows__panel:has(#upcoming-sets) {
+        overflow-y: auto;
+      }
+
+      .app .shows__panel:has(#upcoming-sets) .show-list {
+        flex: none;
+        overflow: visible;
+      }
+
+      .app .shows__panel:has(#upcoming-sets) > .panel__bar {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
     }
 
     .show {
@@ -5506,7 +5522,7 @@
         </ul>
         <div class="browser__foot">
           <!-- SOURCE: Erosyn press one-sheet v01 (transition line) -->
-          <p class="browser__note">Finding beauty in the dark.<br>Music by Connor, from Miami.</p>
+          <p class="browser__note"><!-- content:tagline -->Finding beauty in the dark.<!-- /content:tagline --><br>Music by Connor, from Miami.</p>
           <ul class="social browser__social">
             <li>
               <a href="https://soundcloud.com/erosynmusic" target="_blank" rel="noopener" aria-label="Erosyn on SoundCloud (opens in a new tab)"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-soundcloud"/></svg></a>
@@ -5583,7 +5599,7 @@
               </p>
 
               <dl class="hero__facts">
-                <div><dt>Base</dt><dd>Miami, FL</dd></div>
+                <div><dt>Base</dt><dd><!-- content:location -->Miami, FL<!-- /content:location --></dd></div>
                 <div><dt>Plays</dt><dd>Bass music, flips &amp; DJ sets</dd></div>
                 <div><dt>Latest</dt><dd>Scorcher, out now</dd></div>
                 <div><dt>Previously</dt><dd>SAP</dd></div>
@@ -6252,7 +6268,7 @@
             <div class="panel device__params">
               <div class="panel__bar" aria-hidden="true"><span><b>At a glance</b></span><span>04</span></div>
               <dl class="params">
-                <div class="param"><dt><span class="knob" style="--turn:.18" aria-hidden="true"></span>Based in</dt><dd>Miami, FL</dd></div>
+                <div class="param"><dt><span class="knob" style="--turn:.18" aria-hidden="true"></span>Based in</dt><dd><!-- content:location -->Miami, FL<!-- /content:location --></dd></div>
                 <div class="param"><dt><span class="knob" style="--turn:0" aria-hidden="true"></span>Previously</dt><dd>SAP</dd></div>
                 <div class="param"><dt><span class="knob" style="--turn:.74" aria-hidden="true"></span>Played</dt><dd>American Grime (opening), AfterJinx Philadelphia</dd></div>
                 <div class="param"><dt><span class="knob" style="--turn:.5" aria-hidden="true"></span>Start with</dt><dd>Welcome to the Eroverse</dd></div>
@@ -6262,7 +6278,7 @@
             <!-- SOURCE: Erosyn press one-sheet v01 (transition line) -->
             <figure class="panel device__preset">
               <blockquote>
-                <p>Finding beauty in the dark.</p>
+                <p><!-- content:tagline -->Finding beauty in the dark.<!-- /content:tagline --></p>
               </blockquote>
               <figcaption class="mono">Erosyn</figcaption>
             </figure>
@@ -6278,11 +6294,12 @@
               <p class="view__idx">05 / Where I've played</p>
               <h2 class="view__title" id="shows-title" tabindex="-1" data-view-heading>Shows</h2>
             </div>
-            <p class="view__desc">New dates go up here as soon as they're locked in. Until then, here's where I've been.</p>
+            <p class="view__desc"><!-- content:shows-desc -->New dates go up here as soon as they're locked in. Until then, here's where I've been.<!-- /content:shows-desc --></p>
           </header>
 
           <div class="shows view__body">
             <div class="panel shows__panel">
+              <!-- content:shows -->
               <div class="panel__bar"><b>Past sets</b><span>Recorded</span></div>
               <ol class="show-list" id="past-sets">
                 <li class="show">
@@ -6293,7 +6310,7 @@
                     <p class="show__city">AfterJinx, Philadelphia</p>
                     <p class="show__venue">Set recording on SoundCloud.</p>
                   </div>
-                  <a class="ext-link" href="https://soundcloud.com/erosynmusic/sap-afterjinx-set-12292025" target="_blank" rel="noopener">Listen<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="visually-hidden"> — AfterJinx set (opens in a new tab)</span></a>
+                  <a class="ext-link" href="https://soundcloud.com/erosynmusic/sap-afterjinx-set-12292025" target="_blank" rel="noopener">Listen<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="visually-hidden"> — AfterJinx, Philadelphia (opens in a new tab)</span></a>
                 </li>
                 <li class="show">
                   <div class="show__date">
@@ -6303,12 +6320,13 @@
                     <p class="show__city">Lost City Brewery</p>
                     <p class="show__venue">Opening for American Grime. Set recording on SoundCloud.</p>
                   </div>
-                  <a class="ext-link" href="https://soundcloud.com/erosynmusic/sap-ag-set-7112025" target="_blank" rel="noopener">Listen<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="visually-hidden"> — American Grime set (opens in a new tab)</span></a>
+                  <a class="ext-link" href="https://soundcloud.com/erosynmusic/sap-ag-set-7112025" target="_blank" rel="noopener">Listen<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="visually-hidden"> — Lost City Brewery (opens in a new tab)</span></a>
                 </li>
               </ol>
               <div class="shows-empty" id="shows-empty">
                 <p id="shows-empty-text">No upcoming dates yet.</p>
               </div>
+              <!-- /content:shows -->
             </div>
 
             <aside class="panel booking-card scheme-dark" aria-labelledby="booking-card-title">
@@ -6349,7 +6367,7 @@
               <p class="panel__bar"><b>Press kit</b><span>Artist materials</span></p>
               <div class="cutting__body">
                 <h2>About Erosyn</h2>
-                <p>Erosyn is the Miami bass music project of producer and DJ Connor, known to earlier listeners as SAP. His tracks and sets run from chill, melodic bass to deep, spacey and dark dubstep and grime, with a habit of flipping tracks nobody else would touch. He has opened for American Grime at Lost City Brewery and played AfterJinx in Philadelphia. His debut streaming single, Scorcher, came out November 5, 2026 on Spotify, Apple Music and SoundCloud. His catalog of flips, mixes and live sets streams free on SoundCloud.</p>
+                <p><!-- content:bio -->Erosyn is the Miami bass music project of producer and DJ Connor, known to earlier listeners as SAP. His tracks and sets run from chill, melodic bass to deep, spacey and dark dubstep and grime, with a habit of flipping tracks nobody else would touch. He has opened for American Grime at Lost City Brewery and played AfterJinx in Philadelphia. His debut streaming single, Scorcher, came out November 5, 2026 on Spotify, Apple Music and SoundCloud. His catalog of flips, mixes and live sets streams free on SoundCloud.<!-- /content:bio --></p>
                 <h3>Lineup bio</h3>
                 <p>Erosyn is Miami producer and DJ Connor, formerly SAP: melodic-to-dark bass music, unlikely flips, and sets built for the heavy end of the night.</p>
                 <figure class="press-quote">
