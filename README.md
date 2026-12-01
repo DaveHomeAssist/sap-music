@@ -33,7 +33,7 @@ Versioned files (a `-vNN` name under `erosyn/`, and every `.woff2` under `fonts/
 
 ## Artist editor
 
-Connor edits the tagline, location, bio, booking note and Shows list in [Pages CMS](https://app.pagescms.org). Each save is checked, applied to the pages by `tools/apply-content.py`, run through the full test suite, and published by `.github/workflows/publish.yml`. The editor's read-only Publish status page tells him whether the save went live. Details are in `CLAUDE.md`.
+Connor edits his tagline, bio, location, featured release links and shows in the private `erosyn-editor` repository through Pages CMS, reviews a private preview, and presses Publish. `js/editor-content.js` loads the published details on each visit. Details are in `CLAUDE.md`.
 
 ## Press materials
 
@@ -46,7 +46,7 @@ Scorcher, the new Erosyn single, was released on November 5, 2026. The homepage 
 ## Notable features
 - **Click-to-play release cards** — poster art loads first, SoundCloud iframes lazy-load on interaction
 - **Press toolkit** — bio, assets, and links for press / venues / promoters
-- **Shows** — upcoming and past dates from Connor's editor (`content/shows.json`), sorted by date; booking inquiries prepare an email to `erosynmusic@gmail.com` with a copy fallback
+- **Shows** — upcoming and past dates published from Connor's editor, sorted by date; booking inquiries prepare an email to `erosynmusic@gmail.com` with a copy fallback
 - **Erosyn rhythm machine** — standalone interactive page at `/drum-machine.html`, with dubstep, grime, DnB, psytrance, electro, hardstyle, and rave kits
 
 ## Drum machine audio notes
